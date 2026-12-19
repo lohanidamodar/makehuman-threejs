@@ -383,7 +383,11 @@ function renderMcpExplorerHtml(origin) {
   </main>
 
   <footer>
-    <span>MIT Code · CC0 1.0 MakeHuman Assets · Built with Antigravity &amp; Gemini Neon</span>
+    <span>
+      MIT Code · 3D Assets by the
+      <a href="https://www.makehumancommunity.org/" target="_blank" rel="noopener">MakeHuman Project</a>
+      (CC0 1.0) · Built with Antigravity &amp; Gemini Neon
+    </span>
     <a class="appwrite-pill" href="https://appwrite.io" target="_blank" rel="noopener">Powered by <strong>Appwrite</strong></a>
   </footer>
 

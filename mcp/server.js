@@ -387,6 +387,7 @@ function buildLlmsTxt(origin = "https://makehuman-threejs.appwrite.network") {
     `- Skeleton: 163-bone MakeHuman \`rig.default\` (CC0 1.0) with morph-aware rebinding & 7 pose presets`,
     `- Wardrobe: ${ctx.wardrobeItems.length} CC0 1.0 assets (${slotSummary})`,
     `- Source Code License: MIT | 3D Assets License: CC0 1.0 Universal`,
+    `- Upstream 3D Assets Credit: MakeHuman Project (https://www.makehumancommunity.org/) & MPFB2 (https://github.com/makehumancommunity/mpfb2)`,
     `- Source Repository: https://github.com/lohanidamodar/makehuman-threejs`,
     "",
   ].join("\n");

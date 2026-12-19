@@ -77,6 +77,11 @@ const jsonLd = JSON.stringify([
     softwareVersion: "1.1.0",
     license: "https://github.com/lohanidamodar/makehuman-threejs/blob/main/LICENSE",
     codeRepository: "https://github.com/lohanidamodar/makehuman-threejs",
+    isBasedOn: {
+      "@type": "SoftwareApplication",
+      name: "MakeHuman",
+      url: "https://www.makehumancommunity.org/",
+    },
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description:
@@ -585,13 +590,37 @@ const jsonLd = JSON.stringify([
           </div>
         </div>
       </section>
+
+      <!-- MAKEHUMAN PROJECT CREDITS -->
+      <section id="credits" style="padding-top:16px">
+        <div class="container">
+          <div class="card" style="padding:24px 26px">
+            <span class="sec-eyebrow">Open-Source Attribution</span>
+            <h2 style="font-size:22px;margin-bottom:8px">Built on the MakeHuman Project</h2>
+            <p style="margin:0 0 14px;color:var(--muted);font-size:14px;max-width:860px">
+              This project stands on the decades of open-source 3D artistry and engineering by the
+              <a href="https://www.makehumancommunity.org/" target="_blank" rel="noopener noreferrer"><strong>MakeHuman Project</strong></a>
+              and <a href="https://github.com/makehumancommunity/mpfb2" target="_blank" rel="noopener noreferrer"><strong>MPFB2</strong></a>
+              community. The <code>hm08</code> human base mesh, 250 morph targets, 163-bone <code>rig.default</code> skeleton
+              and weights, and all 181 <code>.mhclo</code> clothes &amp; hairstyles are authored by the MakeHuman Community
+              and dedicated to the public domain under <strong>CC0 1.0 Universal</strong>.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a class="btn sm" href="https://www.makehumancommunity.org/" target="_blank" rel="noopener noreferrer">MakeHuman Community →</a>
+              <a class="btn sm ghost" href="https://github.com/makehumancommunity/makehuman" target="_blank" rel="noopener noreferrer">MakeHuman GitHub</a>
+              <a class="btn sm ghost" href="https://github.com/makehumancommunity/mpfb2" target="_blank" rel="noopener noreferrer">MPFB2 (Blender)</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="container footer-inner">
         <div>
-          <strong style="color:#fff">MakeHuman Three.js</strong> · MIT Code · CC0 1.0 MakeHuman &amp; MPFB2 Assets · Built with
-          <strong>Google Antigravity</strong> &amp; <strong>Gemini Neon</strong>
+          <strong style="color:#fff">MakeHuman Three.js</strong> · MIT Code · Assets by the
+          <a href="https://www.makehumancommunity.org/" target="_blank" rel="noopener noreferrer">MakeHuman Project</a>
+          (CC0 1.0) · Built with <strong>Google Antigravity</strong> &amp; <strong>Gemini Neon</strong>
         </div>
         <div class="footer-links">
           <a href="/studio">Studio</a>

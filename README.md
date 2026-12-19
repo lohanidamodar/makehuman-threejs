@@ -9,6 +9,8 @@
 
 Open-source, browser-native **MakeHuman HM08** character generator, interactive 3D WebGL Studio (`/studio`), and live **Model Context Protocol (MCP) Server** (`/mcp`) built in pure **Three.js** and **Astro SSR** — featuring bit-exact HM08 quad topology reconstruction, 250 real-time CC0 morph targets, full 163-bone `rig.default` posing, and 181 CC0 clothes & hairstyles.
 
+> **Upstream Credit:** All `hm08` base mesh geometry, morph targets, `rig.default` weights, and `.mhclo` clothes/hairstyles come from the **[MakeHuman Project](https://www.makehumancommunity.org/)** and **[MPFB2](https://github.com/makehumancommunity/mpfb2)** community (CC0 1.0 Universal). This repository is an independent open-source Three.js port and web studio built in gratitude to the MakeHuman community.
+
 ---
 
 ## Routes & Architecture
@@ -178,7 +180,7 @@ resolveWardrobeLayering(bundle.geometry, [suit], { neutralBasePositions: hm08.po
 
 ## Credits & Licensing
 
+- **MakeHuman Project & Community (3D Assets — CC0 1.0 Universal):** Deep gratitude to the **[MakeHuman Project](https://www.makehumancommunity.org/)** ([makehumancommunity/makehuman](https://github.com/makehumancommunity/makehuman)) and **[MPFB2](https://github.com/makehumancommunity/mpfb2)** contributors who created and released the `hm08` base mesh, 250 morph targets, `rig.default` 163-bone skeleton & weights, and all 181 `.mhclo` wardrobe & hairstyle assets under **CC0 1.0 Universal** (see [LICENSE.ASSETS.md](./data/makehuman-hm08/LICENSE.ASSETS.md)).
 - **Source Code:** Licensed under the [MIT License](./LICENSE).
-- **3D Assets & Geometry:** All HM08 base mesh geometry, morph targets, `rig.default` skinning weights, and 181 wardrobe/hairstyle assets are sourced from the [MakeHuman Community](https://www.makehumancommunity.org/) and [MPFB2](https://github.com/makehumancommunity/mpfb2) official **CC0 1.0 Universal** asset repositories (see [LICENSE.ASSETS.md](./data/makehuman-hm08/LICENSE.ASSETS.md)).
 - **Hosting:** Powered by [Appwrite](https://appwrite.io).
 - **Built with:** Google Antigravity and Gemini Neon.
