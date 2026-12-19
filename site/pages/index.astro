@@ -1,0 +1,627 @@
+---
+import { resolvePublicOrigin } from "./mcp.js";
+import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "../../mcp/server.js";
+
+export const prerender = false;
+
+const origin = resolvePublicOrigin(Astro.request, Astro.url);
+const canonical = `${origin}/`;
+
+Astro.response.headers.set(
+  "Link",
+  `<${origin}/mcp>; rel="mcp-server", <${origin}/llms.txt>; rel="describedby"`
+);
+
+const mcpConfigJson = JSON.stringify(
+  {
+    mcpServers: {
+      "makehuman-threejs": {
+        url: `${origin}/mcp`,
+      },
+    },
+  },
+  null,
+  2
+);
+
+const threeSnippet = `import * as THREE from "three";
+import {
+  createMakeHumanBaseMesh,
+  generateHM08Topology,
+  MakeHumanMorphEngine,
+  MakeHumanRig,
+  MAKEHUMAN_PRESETS,
+  loadWardrobeItemFromURL,
+  resolveWardrobeLayering,
+} from "makehuman-threejs";
+
+// 1. Reconstruct exact MakeHuman HM08 base mesh (0.0000 dm parity)
+const hm08 = generateHM08Topology();
+const bundle = createMakeHumanBaseMesh({ mode: "anatomy", scale: 0.1, centerToGround: true });
+scene.add(bundle.group);
+
+// 2. Evaluate 250 CC0 morph targets (Baby -> Adult -> Elderly)
+const manifest = await (await fetch("/data/target-packs/manifest.json")).json();
+const morph = new MakeHumanMorphEngine(hm08, manifest);
+await morph.loadPacksFromURL("/data/target-packs", ["macro", "face", "torso", "limbs"]);
+morph.applyToBundle(bundle, MAKEHUMAN_PRESETS["Athletic Male"]);`;
+
+const faqs = [
+  {
+    q: "Is MakeHuman Three.js free for commercial games and web apps?",
+    a: "Yes. The JavaScript/Three.js engine is MIT-licensed and all bundled HM08 geometry, 250 morph targets, 163-bone rig.default weights, and 181 clothes & hairstyles are strictly CC0 1.0 Universal (public domain).",
+  },
+  {
+    q: "How exact is the reconstructed Three.js HM08 base mesh?",
+    a: "It reconstructs all 19,158 vertices, 18,486 pure quads, 21,334 UVs, 144 vertex groups, 125 joint cubes, and 163 rig bone definitions from a 151.3 KB symmetry-compressed blueprint with 0.0000 dm max error and a character-for-character 59,151-line Wavefront .OBJ round-trip match.",
+  },
+  {
+    q: "How can AI agents generate 3D characters with the /mcp endpoint?",
+    a: "Point any MCP-compatible client (Antigravity, Claude Desktop, Cursor, Gemini CLI, VS Code) to /mcp over Streamable HTTP. Agents can search all 181 CC0 wardrobe items, inspect all 78 sliders, call design_character to compute real anthropometric measurements, export exact .OBJ geometry, and receive clickable /studio?config=... live 3D preview URLs.",
+  },
+  {
+    q: "Can I deploy this entire studio and /mcp server on Appwrite Sites?",
+    a: "Yes. Connect the GitHub repo to Appwrite Sites with the Astro SSR adapter (`npm install`, `npm run build`, output directory `dist`). One deployment hosts /, /studio, /mcp, /llms.txt, /.well-known/mcp.json, and all self-hosted Three.js & WebP assets.",
+  },
+];
+
+const jsonLd = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "MakeHuman Three.js",
+    alternateName: "makehuman-threejs",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web, Node.js",
+    url: canonical,
+    softwareVersion: "1.1.0",
+    license: "https://github.com/lohanidamodar/makehuman-threejs/blob/main/LICENSE",
+    codeRepository: "https://github.com/lohanidamodar/makehuman-threejs",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Open-source browser-native MakeHuman HM08 3D human character generator in Three.js with exact quad topology, 250 CC0 morph targets, 163-bone rig.default posing, 181 CC0 clothes & hairstyles, and a hosted Streamable HTTP MCP server at /mcp.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+]);
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MakeHuman Three.js — Open-Source 3D Human Generator, Studio &amp; MCP Server</title>
+    <meta
+      name="description"
+      content="Open-source Three.js MakeHuman HM08 character generator with bit-exact quad topology, 250 CC0 morph targets, 163-bone rig.default posing, 181 CC0 clothes & hairstyles, interactive /studio, and a live /mcp server for AI agents. Powered by Appwrite."
+    />
+    <meta
+      name="keywords"
+      content="MakeHuman, Three.js, HM08, 3D human generator, character creator, WebGL, morph targets, CC0 3D clothes, rigged avatar, Model Context Protocol, MCP server, AI agent 3D tools, Appwrite Sites"
+    />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#070b13" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MakeHuman Three.js" />
+    <meta property="og:title" content="MakeHuman Three.js — Open-Source 3D Human Studio & MCP Server" />
+    <meta
+      property="og:description"
+      content="Bit-exact HM08 quad topology, 250 CC0 morph targets, 163-bone rig.default, 181 CC0 clothes & hairstyles, and 10 live MCP tools for AI agents. Powered by Appwrite."
+    />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${origin}/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MakeHuman Three.js — Open-Source 3D Human Studio & MCP Server" />
+    <meta
+      name="twitter:description"
+      content="Create, morph, dress, rig, and export CC0 MakeHuman HM08 3D humans in Three.js or via AI agents over /mcp."
+    />
+    <meta name="twitter:image" content={`${origin}/og-image.png`} />
+
+    <!-- Agent Discovery Links -->
+    <link rel="mcp-server" href={`${origin}/mcp`} />
+    <link rel="describedby" href={`${origin}/llms.txt`} type="text/plain" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={jsonLd} />
+
+    <style>
+      :root {
+        --bg: #060a12;
+        --surface: rgba(14, 21, 37, 0.76);
+        --surface-hi: rgba(20, 31, 54, 0.88);
+        --border: rgba(148, 163, 184, 0.16);
+        --border-hi: rgba(56, 189, 248, 0.42);
+        --text: #eaf0f9;
+        --muted: #93a4be;
+        --accent: #38bdf8;
+        --blue: #2563eb;
+        --green: #34d399;
+        --appwrite: #fd366e;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse 80% 55% at 50% -10%, rgba(37, 99, 235, 0.25), transparent 65%),
+          radial-gradient(ellipse 60% 45% at 85% 20%, rgba(253, 54, 110, 0.12), transparent 60%),
+          linear-gradient(180deg, #070b14 0%, #050810 100%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+      /* Header */
+      header {
+        position: sticky; top: 0; z-index: 30;
+        background: rgba(6, 10, 18, 0.8);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; height: 64px;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        color: #ffffff; font-weight: 750; font-size: 15px; letter-spacing: -0.015em;
+        text-decoration: none;
+      }
+      .brand:hover { text-decoration: none; }
+      .brand-mark {
+        width: 28px; height: 28px; border-radius: 8px;
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 11px; color: #fff;
+        box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+      }
+      nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; }
+      nav a { color: var(--muted); font-weight: 500; }
+      nav a:hover { color: #fff; text-decoration: none; }
+      .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+        border: 1px solid var(--border); background: rgba(30, 41, 59, 0.78);
+        color: #fff; cursor: pointer; text-decoration: none;
+        transition: transform 0.14s ease, border-color 0.15s ease, filter 0.15s ease;
+      }
+      .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); text-decoration: none; }
+      .btn.primary {
+        background: linear-gradient(135deg, #0284c7, #2563eb);
+        border-color: rgba(56, 189, 248, 0.5);
+        box-shadow: 0 8px 28px rgba(37, 99, 235, 0.35);
+      }
+      .btn.primary:hover { filter: brightness(1.08); }
+      .btn.sm { padding: 7px 13px; font-size: 12.5px; border-radius: 8px; }
+      .btn.ghost { background: rgba(15, 23, 42, 0.5); }
+
+      /* Hero */
+      .hero {
+        padding: 74px 0 54px;
+        text-align: center;
+      }
+      .hero-pills {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        margin-bottom: 22px;
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        border: 1px solid var(--border); background: rgba(15, 23, 42, 0.75); color: #cbd5e1;
+      }
+      .pill.green { color: var(--green); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.09); }
+      .pill.appwrite {
+        color: #ffdbe6; border-color: rgba(253, 54, 110, 0.4); background: rgba(253, 54, 110, 0.1);
+      }
+      .pill.appwrite:hover { background: rgba(253, 54, 110, 0.2); text-decoration: none; }
+      .hero h1 {
+        font-size: clamp(34px, 5.4vw, 60px);
+        line-height: 1.08; letter-spacing: -0.035em;
+        margin: 0 auto 18px; max-width: 880px;
+        background: linear-gradient(180deg, #ffffff 30%, #9cc7f8 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      }
+      .hero p.lead {
+        font-size: clamp(15.5px, 1.8vw, 18.5px);
+        color: var(--muted); max-width: 720px; margin: 0 auto 30px;
+      }
+      .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 44px; }
+
+      /* Stats Strip */
+      .stats-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 12px; max-width: 960px; margin: 0 auto;
+      }
+      .stat-card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 14px; padding: 16px 14px; text-align: center;
+      }
+      .stat-val { font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em; }
+      .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+      /* Sections */
+      section { padding: 56px 0; }
+      .sec-head { margin-bottom: 28px; max-width: 720px; }
+      .sec-eyebrow {
+        font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--accent); margin-bottom: 6px; display: block;
+      }
+      h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 10px; letter-spacing: -0.025em; }
+      .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+      /* Feature Cards */
+      .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 14px; padding: 22px;
+        transition: border-color 0.16s ease;
+      }
+      .card:hover { border-color: rgba(56, 189, 248, 0.35); }
+      .card-icon {
+        width: 36px; height: 36px; border-radius: 10px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: rgba(56, 189, 248, 0.14); color: var(--accent);
+        font-weight: 800; font-size: 15px; margin-bottom: 14px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 16.5px; letter-spacing: -0.01em; }
+      .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+      /* Quick-Launch Preset Links */
+      .preset-strip {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+      }
+      .preset-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 9px 14px; border-radius: 10px;
+        background: var(--surface-hi); border: 1px solid var(--border);
+        color: var(--text); font-size: 13px; font-weight: 600;
+        transition: border-color 0.15s ease, transform 0.12s ease;
+      }
+      .preset-chip:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+      .preset-chip span { color: var(--muted); font-weight: 500; font-size: 11.5px; }
+
+      /* Code / Agent Split */
+      .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; align-items: stretch; }
+      .code-card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 14px; padding: 20px; display: flex; flex-direction: column;
+      }
+      .code-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+      }
+      .code-head h3 { margin: 0; font-size: 15.5px; }
+      pre {
+        margin: 0; padding: 14px; border-radius: 10px;
+        background: rgba(4, 7, 14, 0.9); border: 1px solid var(--border);
+        overflow-x: auto; font-size: 12px; line-height: 1.55; color: #dbeafe;
+        flex: 1;
+      }
+      .tool-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+      .tool-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px; padding: 3px 8px; border-radius: 6px;
+        background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
+        color: #bae6fd;
+      }
+
+      /* FAQ */
+      .faq-list { display: grid; gap: 10px; max-width: 860px; }
+      details.faq {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 12px; padding: 15px 18px;
+      }
+      details.faq summary {
+        cursor: pointer; font-weight: 650; font-size: 14.5px; list-style: none;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      details.faq summary::after { content: "+"; color: var(--accent); font-size: 18px; font-weight: 500; }
+      details.faq[open] summary::after { content: "−"; }
+      details.faq p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        background: rgba(5, 8, 15, 0.72);
+        padding: 36px 0;
+        margin-top: 24px;
+      }
+      .footer-inner {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 18px; font-size: 13px; color: var(--muted);
+      }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+      .footer-links a { color: var(--muted); }
+      .footer-links a:hover { color: #fff; }
+      .appwrite-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 6px 12px; border-radius: 999px;
+        background: rgba(253, 54, 110, 0.11); border: 1px solid rgba(253, 54, 110, 0.36);
+        color: #ffdbe6; font-weight: 600; font-size: 12.5px; text-decoration: none;
+      }
+      .appwrite-badge:hover { background: rgba(253, 54, 110, 0.22); color: #fff; text-decoration: none; }
+      @media (max-width: 760px) {
+        nav { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-bar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">MH</span>
+          <span>MakeHuman Three.js</span>
+        </a>
+        <nav aria-label="Main Navigation">
+          <a href="#features">Features</a>
+          <a href="#mcp">MCP for Agents</a>
+          <a href="#quickstart">Three.js API</a>
+          <a href="#faq">FAQ</a>
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn sm ghost" href="/mcp">/mcp</a>
+          <a class="btn sm primary" href="/studio">Open 3D Studio</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-pills">
+            <span class="pill green">● CC0 1.0 Assets · MIT Code</span>
+            <span class="pill">Streamable HTTP MCP ({MCP_PROTOCOL_VERSION})</span>
+            <a class="pill appwrite" href="https://appwrite.io" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 2.5C6.75 2.5 2.5 6.75 2.5 12S6.75 21.5 12 21.5h9.5v-4.2H12a5.3 5.3 0 1 1 5.3-5.3c0 1.15-.37 2.22-1 3.09h4.6A9.45 9.45 0 0 0 21.5 12c0-5.25-4.25-9.5-9.5-9.5Z"
+                  fill="#FD366E"
+                />
+              </svg>
+              Powered by <strong>Appwrite</strong>
+            </a>
+          </div>
+
+          <h1>MakeHuman HM08 Character Studio &amp; MCP for Three.js</h1>
+          <p class="lead">
+            Reconstruct MakeHuman's CC0 base mesh with <strong>0.0000 dm</strong> bit-exact quad topology, morph across
+            <strong>250 targets</strong> in real time, pose a <strong>163-bone skeleton</strong>, dress from
+            <strong>181 CC0 clothes &amp; hairstyles</strong>, and let AI agents create live 3D characters over
+            <code>/mcp</code>.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="/studio">Launch Interactive 3D Studio →</a>
+            <a class="btn" href="/mcp">Explore Live /mcp Server</a>
+            <a class="btn ghost" href="https://github.com/lohanidamodar/makehuman-threejs" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+            </a>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-val">19,158v</div>
+              <div class="stat-lbl">18,486 Pure Quads · 0.0000 dm Error</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">250</div>
+              <div class="stat-lbl">CC0 Morph Targets (1–4 ms Eval)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">163 Bones</div>
+              <div class="stat-lbl">Morph-Aware rig.default SkinnedMesh</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">181</div>
+              <div class="stat-lbl">WebP-Optimized CC0 Clothes &amp; Hair</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">{MCP_TOOLS.length} Tools</div>
+              <div class="stat-lbl">Hosted Streamable HTTP MCP at /mcp</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JUMP INTO STUDIO PRESETS -->
+      <section style="padding-top:16px;padding-bottom:36px">
+        <div class="container">
+          <div class="card" style="padding:22px 24px">
+            <span class="sec-eyebrow">1-Click Deep Links into /studio</span>
+            <h3 style="margin:0 0 6px;font-size:18px">Open Any Character Archetype Immediately</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px">
+              Every preset and MCP-generated character opens directly in <code>/studio</code> via URL state hydration.
+            </p>
+            <div class="preset-strip">
+              <a class="preset-chip" href="/studio?preset=Athletic%20Male">Athletic Male <span>184 cm</span></a>
+              <a class="preset-chip" href="/studio?preset=Slender%20Female">Slender Female <span>162 cm</span></a>
+              <a class="preset-chip" href="/studio?preset=Heavyweight%20Lifter">Heavyweight Lifter <span>196 cm</span></a>
+              <a class="preset-chip" href="/studio?preset=Young%20Child%20(~7%20yrs)">Young Child <span>120 cm</span></a>
+              <a class="preset-chip" href="/studio?preset=Toddler%20%2F%20Baby">Toddler / Baby <span>68 cm</span></a>
+              <a class="preset-chip" href="/studio?preset=Elderly%20Woman%20(~78%20yrs)">Elderly Woman <span>149 cm</span></a>
+              <a class="preset-chip" href="/studio?preset=Elderly%20Man%20(~80%20yrs)">Elderly Man <span>167 cm</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-eyebrow">Reverse-Engineered &amp; Production Ready</span>
+            <h2>Everything MakeHuman Does — Native in Three.js</h2>
+            <p>Zero WebAssembly binaries, zero proprietary runtimes. Pure ES modules running directly in WebGL and Node.js.</p>
+          </div>
+          <div class="features-grid">
+            <article class="card">
+              <div class="card-icon">Q</div>
+              <h3>Exact HM08 Quad Topology</h3>
+              <p>
+                Reconstructs the exact watertight genus-0 body (13,380v / 13,378q) plus eyes, teeth, tongue, clothes helpers,
+                and 125 joint cubes from a 151.3 KB symmetry-compressed blueprint with exact 59,151-line <code>.obj</code> round-trip parity.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon">M</div>
+              <h3>250 Real-Time CC0 Morph Targets</h3>
+              <p>
+                Full Macro controls (Gender, Age Baby→Old, Muscle, Weight, Height, Proportions, linked Ethnicity) plus 69 Face,
+                Torso, and Limb fine sliders packed into 2.1 MB of symmetry-aware binary packs.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon">R</div>
+              <h3>163-Bone Morph-Aware Rigging</h3>
+              <p>
+                Real <code>THREE.SkinnedMesh</code> using MakeHuman's <code>rig.default</code> weights (93 KB binary). Bone pivots
+                and analytical bind inverses recompute live as you morph, with 4-bone anatomical shoulder posing.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon">W</div>
+              <h3>181 CC0 .mhclo Clothes &amp; Hair</h3>
+              <p>
+                36 hairstyles, 30 footwear, 20 suits, 17 tops, 15 dresses, 15 bottoms, glasses, hats, gloves, jewelry, socks &amp;
+                beards — with automatic interior <code>delete_verts</code> synthesis, waist tucking, and WebP textures.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon">AI</div>
+              <h3>Hosted Streamable HTTP MCP</h3>
+              <p>
+                AI agents connect directly to <code>/mcp</code> to search CC0 assets, evaluate real anthropometric metrics,
+                check wardrobe layering compatibility, export exact <code>.obj</code> meshes, and generate live <code>/studio</code> links.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon">A</div>
+              <h3>Built for Appwrite Sites</h3>
+              <p>
+                Ships as a single Astro SSR deployment for Appwrite Sites serving <code>/</code>, <code>/studio</code>,
+                <code>/mcp</code>, <code>/llms.txt</code>, and self-hosted Three.js + WebP assets with zero external CDN dependencies.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MCP & QUICKSTART SPLIT -->
+      <section id="mcp">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-eyebrow">Agent-Ready Architecture</span>
+            <h2>Connect AI Agents in 10 Seconds via <code>/mcp</code></h2>
+            <p>
+              Spec-compliant Model Context Protocol ({MCP_PROTOCOL_VERSION}) over Streamable HTTP plus standard discovery
+              at <a href="/.well-known/mcp.json">/.well-known/mcp.json</a> and <a href="/llms.txt">/llms.txt</a>.
+            </p>
+          </div>
+
+          <div class="split-2">
+            <div class="code-card">
+              <div class="code-head">
+                <h3>MCP Client Config (Antigravity, Cursor, Claude, VS Code)</h3>
+                <button class="btn sm" id="btnCopyMcpCfg">Copy JSON</button>
+              </div>
+              <pre><code id="mcpCfgBlock">{mcpConfigJson}</code></pre>
+              <div class="tool-pills">
+                {MCP_TOOLS.map((t) => <span class="tool-pill">{t.name}</span>)}
+              </div>
+              <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+                <a class="btn sm primary" href="/mcp">Open Live MCP Playground →</a>
+                <a class="btn sm ghost" href="/llms-full.txt">Read llms-full.txt</a>
+              </div>
+            </div>
+
+            <div class="code-card" id="quickstart">
+              <div class="code-head">
+                <h3>Three.js Library Quickstart</h3>
+                <a class="btn sm ghost" href="https://github.com/lohanidamodar/makehuman-threejs#readme" target="_blank" rel="noopener">Docs</a>
+              </div>
+              <pre><code>{threeSnippet}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-eyebrow">Frequently Asked Questions</span>
+            <h2>Licensing, Topology &amp; Deployment</h2>
+          </div>
+          <div class="faq-list">
+            {faqs.map((item) => (
+              <details class="faq">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:#fff">MakeHuman Three.js</strong> · MIT Code · CC0 1.0 MakeHuman &amp; MPFB2 Assets · Built with
+          <strong>Google Antigravity</strong> &amp; <strong>Gemini Neon</strong>
+        </div>
+        <div class="footer-links">
+          <a href="/studio">Studio</a>
+          <a href="/mcp">MCP</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/sitemap.xml">Sitemap</a>
+          <a href="https://github.com/lohanidamodar/makehuman-threejs" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="appwrite-badge" href="https://appwrite.io" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 2.5C6.75 2.5 2.5 6.75 2.5 12S6.75 21.5 12 21.5h9.5v-4.2H12a5.3 5.3 0 1 1 5.3-5.3c0 1.15-.37 2.22-1 3.09h4.6A9.45 9.45 0 0 0 21.5 12c0-5.25-4.25-9.5-9.5-9.5Z"
+                fill="#FD366E"
+              />
+            </svg>
+            Powered by <strong>Appwrite</strong>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const copyBtn = document.getElementById("btnCopyMcpCfg");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const txt = document.getElementById("mcpCfgBlock").textContent;
+          await navigator.clipboard.writeText(txt);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = "Copy JSON"), 1600);
+        });
+      }
+    </script>
+  </body>
+</html>

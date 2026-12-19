@@ -1,19 +1,24 @@
 {
   "name": "makehuman-threejs",
-  "version": "1.0.0",
-  "description": "Open-source Three.js MakeHuman HM08 character generator with exact quad topology, 250 CC0 morph targets, 163-bone rig.default posing, and 180+ CC0 clothes & hairstyles.",
+  "version": "1.1.0",
+  "description": "Open-source Three.js MakeHuman HM08 character generator, WebGL Studio (/studio), and live Streamable HTTP MCP server (/mcp) with exact quad topology, 250 CC0 morph targets, 163-bone rig.default posing, and 181 CC0 clothes & hairstyles.",
   "type": "module",
   "main": "./src/index.js",
+  "bin": {
+    "makehuman-threejs-mcp": "./mcp/stdio.js"
+  },
   "exports": {
     ".": "./src/index.js",
     "./topology": "./src/hm08-topology.js",
     "./blueprint": "./src/hm08-blueprint.js",
     "./morph": "./src/hm08-morph-engine.js",
     "./rig": "./src/hm08-rig.js",
-    "./mhclo": "./src/hm08-mhclo.js"
+    "./mhclo": "./src/hm08-mhclo.js",
+    "./mcp": "./mcp/server.js"
   },
   "files": [
     "src/",
+    "mcp/",
     "data/target-packs/",
     "data/wardrobe/",
     "docs/",
@@ -31,15 +36,22 @@
     "rigging",
     "cc0",
     "webgl",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "astro",
     "appwrite"
   ],
   "scripts": {
-    "build": "node scripts/build_site.mjs",
-    "serve": "python -m http.server 8080 --bind 127.0.0.1",
-    "verify": "node scripts/verify_exact_parity.mjs && node scripts/verify_morph_engine.mjs && node scripts/verify_rig_and_wardrobe.mjs",
+    "dev": "astro dev --host 127.0.0.1 --port 8080",
+    "build": "astro build && node scripts/copy_runtime_assets.mjs",
+    "start": "node dist/server/entry.mjs",
+    "mcp:stdio": "node mcp/stdio.js",
+    "verify": "node scripts/verify_exact_parity.mjs && node scripts/verify_morph_engine.mjs && node scripts/verify_rig_and_wardrobe.mjs && node scripts/verify_mcp.mjs",
     "verify:parity": "node scripts/verify_exact_parity.mjs",
     "verify:morph": "node scripts/verify_morph_engine.mjs",
     "verify:wardrobe": "node scripts/verify_rig_and_wardrobe.mjs",
+    "verify:mcp": "node scripts/verify_mcp.mjs",
     "download:base": "python scripts/download_assets.py",
     "download:targets": "python scripts/download_targets.py",
     "download:rig": "python scripts/download_rig_and_wardrobe.py",
@@ -51,6 +63,8 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@astrojs/node": "^11.2.1",
+    "astro": "^7.5.2",
     "three": "^0.175.0"
   }
 }

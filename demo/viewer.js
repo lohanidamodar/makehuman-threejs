@@ -23,6 +23,7 @@ const presetSelect = document.getElementById("presetSelect");
 const btnRandomize = document.getElementById("btnRandomize");
 const btnResetAll = document.getElementById("btnResetAll");
 const btnCopyJson = document.getElementById("btnCopyJson");
+const btnShareLink = document.getElementById("btnShareLink");
 const btnExportObj = document.getElementById("btnExportObj");
 const btnTogglePanel = document.getElementById("btnTogglePanel");
 const toggleMacroEnabled = document.getElementById("toggleMacroEnabled");
@@ -505,7 +506,7 @@ async function setSlotItem(slot, itemId) {
   try {
     let item = wardrobeItemCache.get(itemId);
     if (!item) {
-      item = await loadWardrobeItemFromURL("./data/wardrobe", meta, textureLoader);
+      item = await loadWardrobeItemFromURL("/data/wardrobe", meta, textureLoader);
       item.createMesh(rig);
       wardrobeItemCache.set(itemId, item);
     } else if (rig && !(item.mesh instanceof THREE.SkinnedMesh)) {
@@ -1103,33 +1104,73 @@ togglePoles.addEventListener("change", syncOverlayVisibility);
 toggleJoints.addEventListener("change", syncOverlayVisibility);
 toggleLandmarks.addEventListener("change", syncOverlayVisibility);
 
-btnCopyJson.addEventListener("click", async () => {
+function buildCurrentCharacterPayload() {
   const cleanFine = {};
   for (const [k, v] of Object.entries(morphState.fine)) {
     if (Math.abs(v) > 0.001) cleanFine[k] = Number(v.toFixed(3));
   }
+  const cleanPoseSliders = {};
+  for (const [k, v] of Object.entries(poseState.sliders || {})) {
+    if (Math.abs(v) > 0.001) cleanPoseSliders[k] = Number(v.toFixed(3));
+  }
   const equipped = {};
   for (const [slot, item] of equippedBySlot.entries()) equipped[slot] = item.meta.id;
-  const payload = JSON.stringify(
-    {
-      basemesh: "hm08",
-      macroEnabled: morphState.macroEnabled,
-      macro: morphState.macro,
-      fine: cleanFine,
-      wardrobe: equipped,
-      pose: poseState,
+  return {
+    basemesh: "hm08",
+    macroEnabled: morphState.macroEnabled,
+    macro: morphState.macro,
+    fine: cleanFine,
+    wardrobe: equipped,
+    pose: {
+      preset: poseState.preset,
+      breathing: poseState.breathing,
+      sliders: cleanPoseSliders,
     },
-    null,
-    2
-  );
+    skinTone: "#" + currentSkinHex.toString(16).padStart(6, "0"),
+    hairTint: "#" + currentHairTintHex.toString(16).padStart(6, "0"),
+  };
+}
+
+function encodeBase64Url(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodeBase64Url(str) {
+  const pad = str.length % 4 === 0 ? "" : "=".repeat(4 - (str.length % 4));
+  const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + pad;
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+btnCopyJson.addEventListener("click", async () => {
+  const payload = JSON.stringify(buildCurrentCharacterPayload(), null, 2);
   try {
     await navigator.clipboard.writeText(payload);
     showToast("Copied full character + wardrobe + pose JSON");
   } catch {
-    console.log(payload);
-    showToast("Logged preset JSON to console");
+    showToast("Clipboard unavailable — use Share Link or Export .OBJ");
   }
 });
+
+if (btnShareLink) {
+  btnShareLink.addEventListener("click", async () => {
+    const encoded = encodeBase64Url(buildCurrentCharacterPayload());
+    const shareUrl = `${window.location.origin}/studio?config=${encoded}`;
+    try {
+      window.history.replaceState(null, "", `/studio?config=${encoded}`);
+      await navigator.clipboard.writeText(shareUrl);
+      showToast("Copied live 3D Studio share URL!");
+    } catch {
+      window.history.replaceState(null, "", `/studio?config=${encoded}`);
+      showToast("Updated URL bar with shareable character link");
+    }
+  });
+}
 
 btnExportObj.addEventListener("click", () => {
   if (!currentBundle) return;
@@ -1228,10 +1269,10 @@ async function initStudio() {
   try {
     statusPill.textContent = "Loading rig & targets...";
     const [manifestResp, rigMetaResp, rigBinResp, wardrobeCatResp] = await Promise.all([
-      fetch("./data/target-packs/manifest.json"),
-      fetch("./data/target-packs/rig-default.json"),
-      fetch("./data/target-packs/rig-default.mhsk"),
-      fetch("./data/wardrobe/catalog.json"),
+      fetch("/data/target-packs/manifest.json"),
+      fetch("/data/target-packs/rig-default.json"),
+      fetch("/data/target-packs/rig-default.mhsk"),
+      fetch("/data/wardrobe/catalog.json"),
     ]);
 
     const manifest = await manifestResp.json();
@@ -1252,22 +1293,95 @@ async function initStudio() {
 
     // 3. Load all 250 MakeHuman CC0 morph targets
     const engine = new MakeHumanMorphEngine(hm08, manifest);
-    await engine.loadPacksFromURL("./data/target-packs", ["macro"]);
+    await engine.loadPacksFromURL("/data/target-packs", ["macro"]);
     morphEngine = engine;
     updateMorphs();
-    await engine.loadPacksFromURL("./data/target-packs", ["face", "torso", "limbs"]);
+    await engine.loadPacksFromURL("/data/target-packs", ["face", "torso", "limbs"]);
 
-    // 4. Equip a clean starter casual look (hair + eyebrows + casual outfit + sneakers)
-    await Promise.all([
-      setSlotItem("hair", "hair:short01"),
-      setSlotItem("eyebrows", "eyebrows:eyebrow001"),
-      setSlotItem("outfit", "outfit:male_casualsuit01"),
-      setSlotItem("shoes", "shoes:shoes02"),
-    ]);
+    // 4. Hydrate from URL (?config=<base64url> or ?preset=<name>) if present (e.g. from MCP design_character!)
+    const params = new URLSearchParams(window.location.search);
+    const configParam = params.get("config");
+    const presetParam = params.get("preset");
+    let hydratedFromUrl = false;
 
-    // Default to a natural Relaxed Standing pose so the rig is immediately alive!
-    poseState.preset = "Relaxed Standing";
-    poseState.breathing = true;
+    if (configParam) {
+      try {
+        const cfg = decodeBase64Url(configParam);
+        if (typeof cfg.macroEnabled === "boolean") morphState.macroEnabled = cfg.macroEnabled;
+        if (cfg.macro && typeof cfg.macro === "object") {
+          morphState.macro = { ...morphState.macro, ...cfg.macro };
+        }
+        if (cfg.fine && typeof cfg.fine === "object") {
+          morphState.fine = { ...cfg.fine };
+        }
+        if (typeof cfg.skinTone === "string" && /^#?[0-9a-f]{6}$/i.test(cfg.skinTone)) {
+          currentSkinHex = parseInt(cfg.skinTone.replace("#", ""), 16);
+          applySkinColorToBundle();
+        }
+        if (typeof cfg.hairTint === "string" && /^#?[0-9a-f]{6}$/i.test(cfg.hairTint)) {
+          currentHairTintHex = parseInt(cfg.hairTint.replace("#", ""), 16);
+        }
+        if (cfg.wardrobe && typeof cfg.wardrobe === "object") {
+          const equipTasks = [];
+          for (const [slot, itemId] of Object.entries(cfg.wardrobe)) {
+            if (itemId && wardrobeCatalogById.has(itemId)) {
+              equipTasks.push(setSlotItem(wardrobeCatalogById.get(itemId).slot || slot, itemId));
+            }
+          }
+          await Promise.all(equipTasks);
+        }
+        if (cfg.pose && typeof cfg.pose === "object") {
+          poseState = createDefaultPoseState();
+          if (cfg.pose.preset && MAKEHUMAN_POSE_PRESETS[cfg.pose.preset]) {
+            poseState.preset = cfg.pose.preset;
+          }
+          if (typeof cfg.pose.breathing === "boolean") poseState.breathing = cfg.pose.breathing;
+          if (cfg.pose.sliders && typeof cfg.pose.sliders === "object") {
+            poseState.sliders = { ...poseState.sliders, ...cfg.pose.sliders };
+          }
+        } else {
+          poseState.preset = "Relaxed Standing";
+          poseState.breathing = true;
+        }
+        hydratedFromUrl = true;
+        showToast("Loaded character from URL / MCP config");
+      } catch (cfgErr) {
+        console.warn("Invalid ?config query parameter:", cfgErr);
+      }
+    } else if (presetParam) {
+      const matchKey = Object.keys(MAKEHUMAN_PRESETS).find(
+        (k) => k.toLowerCase() === presetParam.trim().toLowerCase()
+      );
+      if (matchKey) {
+        const p = MAKEHUMAN_PRESETS[matchKey];
+        morphState = { macroEnabled: p.macroEnabled, macro: { ...p.macro }, fine: { ...(p.fine || {}) } };
+        presetSelect.value = matchKey;
+        const isFemale = morphState.macro.gender < 0.45;
+        await Promise.all([
+          setSlotItem("hair", isFemale ? "hair:long01" : "hair:short01"),
+          setSlotItem("eyebrows", "eyebrows:eyebrow001"),
+          setSlotItem("outfit", isFemale ? "outfit:female_casualsuit01" : "outfit:male_casualsuit01"),
+          setSlotItem("shoes", "shoes:shoes02"),
+        ]);
+        poseState.preset = "Relaxed Standing";
+        poseState.breathing = true;
+        hydratedFromUrl = true;
+        showToast(`Loaded preset: ${matchKey}`);
+      }
+    }
+
+    if (!hydratedFromUrl) {
+      // Default starter look (hair + eyebrows + casual outfit + sneakers)
+      await Promise.all([
+        setSlotItem("hair", "hair:short01"),
+        setSlotItem("eyebrows", "eyebrows:eyebrow001"),
+        setSlotItem("outfit", "outfit:male_casualsuit01"),
+        setSlotItem("shoes", "shoes:shoes02"),
+      ]);
+      poseState.preset = "Relaxed Standing";
+      poseState.breathing = true;
+    }
+
     syncPoseUI();
     rig.applyPose(poseState);
     syncWireframeSkinning();
@@ -1276,6 +1390,7 @@ async function initStudio() {
     statusPill.classList.add("ready");
     syncAllInputsFromState();
     updateMorphs();
+    focusCamera("full");
   } catch (err) {
     console.error("Studio initialization error:", err);
     statusPill.textContent = "Init Error";

@@ -1,6 +1,7 @@
 # Dependencies & build output
 node_modules/
 dist/
+.astro/
 
 # Raw upstream MakeHuman download caches (reproducible via scripts/download_*.py)
 data/makehuman-hm08/*
