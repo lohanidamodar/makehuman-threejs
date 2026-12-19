@@ -198,8 +198,9 @@ function renderMcpExplorerHtml(origin) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCP Server (/mcp) — MakeHuman Three.js AI Agent Tools</title>
-  <meta name="description" content="Connect AI agents (Claude, Antigravity, Cursor, Gemini CLI, VS Code) to MakeHuman Three.js over Streamable HTTP MCP (/mcp) with 10 live 3D character design, morph, rig, and wardrobe tools." />
+  <meta name="description" content="Connect AI agents (Antigravity, Claude Desktop, Cursor, Gemini CLI, VS Code) to MakeHuman Three.js over Streamable HTTP MCP (/mcp) with 10 live 3D character design, morph, rig, and wardrobe tools." />
   <link rel="canonical" href="${escapeHtml(endpoint)}" />
+  <meta name="theme-color" content="#09090b" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MakeHuman Three.js MCP Server (/mcp)" />
   <meta property="og:description" content="10 live Streamable HTTP MCP tools for AI agents to design, measure, dress, pose, and export CC0 MakeHuman HM08 3D humans." />
@@ -207,212 +208,276 @@ function renderMcpExplorerHtml(origin) {
   <meta property="og:image" content="${escapeHtml(origin)}/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/demo/theme.css" />
   <script type="application/ld+json">${jsonLd}</script>
   <style>
-    :root {
-      --bg: #070b13; --surface: rgba(15, 23, 42, 0.78); --border: rgba(148, 163, 184, 0.16);
-      --text: #e8eef8; --muted: #93a4bd; --accent: #38bdf8; --green: #34d399; --appwrite: #fd366e;
-    }
-    * { box-sizing: border-box; }
     body {
-      margin: 0; background: radial-gradient(circle at 70% 10%, #162440 0%, #080d18 50%, #05080f 100%);
-      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.55;
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 0%, rgba(45, 212, 191, 0.08), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 10%, rgba(255, 107, 74, 0.06), transparent 60%),
+        var(--bg);
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
-      background: rgba(7, 11, 19, 0.82); border-bottom: 1px solid var(--border);
+    main { max-width: 1180px; margin: 0 auto; padding: 44px 24px 72px; }
+    .hero-top { margin-bottom: 26px; }
+    .status-tag {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      color: var(--teal); background: rgba(45, 212, 191, 0.09); border: 1px solid rgba(45, 212, 191, 0.3);
     }
-    .nav-inner {
-      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    .status-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+    h1 {
+      font-family: var(--font-display); font-size: clamp(30px, 4.2vw, 44px);
+      letter-spacing: -0.035em; margin: 14px 0 10px; color: #ffffff;
     }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; color: #fff; text-decoration: none; }
-    .brand-mark {
-      width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg,#38bdf8,#2563eb);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff;
-    }
-    nav { display: flex; align-items: center; gap: 18px; font-size: 13.5px; }
-    nav a { color: var(--muted); font-weight: 500; }
-    nav a:hover, nav a.active { color: #fff; text-decoration: none; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
-      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.85); color: #fff;
-      font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
-    }
-    .btn.primary { background: linear-gradient(135deg,#0284c7,#2563eb); border-color: rgba(56,189,248,0.45); }
-    .btn:hover { filter: brightness(1.08); text-decoration: none; }
-    main { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; color: var(--green);
-      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3);
-    }
-    h1 { font-size: clamp(28px, 4vw, 42px); margin: 14px 0 10px; letter-spacing: -0.025em; }
-    .lead { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 24px; }
-    .endpoint-box {
+    .lead { color: var(--muted); font-size: 15.5px; max-width: 760px; margin: 0; line-height: 1.65; }
+    .lead code { font-family: var(--font-mono); font-size: 13px; color: var(--ivory); background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 5px; }
+
+    .endpoint-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid rgba(56,189,248,0.35);
-      margin-bottom: 28px;
+      padding: 13px 16px; border-radius: var(--radius-lg); background: var(--surface);
+      border: 1px solid var(--border-hi); margin: 24px 0 28px; box-shadow: var(--shadow-float);
     }
-    .endpoint-url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #fff; word-break: break-all; }
-    .method-pill {
-      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
-      background: rgba(56, 189, 248, 0.16); color: var(--accent); margin-right: 8px;
+    .endpoint-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .verb-pill {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; padding: 4px 8px;
+      border-radius: 6px; background: var(--ivory); color: var(--ivory-ink);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 34px; }
-    .panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    .endpoint-url { font-family: var(--font-mono); font-size: 13.5px; color: #ffffff; word-break: break-all; }
+
+    /* Config Tabs Frame */
+    .frame {
+      border-radius: var(--radius-lg); border: 1px solid var(--border);
+      background: var(--surface); overflow: hidden; margin-bottom: 32px;
     }
-    h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.015em; }
+    .frame-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: rgba(9, 9, 11, 0.72);
+    }
+    .cfg-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .cfg-tab {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .cfg-tab:hover { color: #ffffff; }
+    .cfg-tab.active { background: rgba(255, 255, 255, 0.08); border-color: var(--border); color: #ffffff; }
+    .frame-body { padding: 16px; }
+    .cfg-pane { display: none; }
+    .cfg-pane.active { display: block; }
     pre {
-      margin: 0; padding: 13px; border-radius: 9px; background: rgba(5, 8, 15, 0.85);
-      border: 1px solid var(--border); overflow-x: auto; font-size: 12px; line-height: 1.5; color: #dbeafe;
+      margin: 0; padding: 14px; border-radius: 10px; background: #070709;
+      border: 1px solid var(--border); overflow-x: auto;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.58; color: #e4e4ec;
     }
-    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 34px; }
+
+    /* Split-Pane Live Workbench */
+    .sec-title {
+      font-family: var(--font-display); font-size: 21px; letter-spacing: -0.025em;
+      margin: 0 0 14px; color: #ffffff;
+    }
+    .workbench {
+      display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 16px; margin-bottom: 40px;
+    }
+    .wb-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column;
+    }
+    .wb-tool-list {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px;
+    }
+    .wb-tool-btn {
+      font-family: var(--font-mono); font-size: 11px; padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft); cursor: pointer;
+    }
+    .wb-tool-btn:hover { color: #ffffff; border-color: var(--border-hi); }
+    .wb-tool-btn.active { background: var(--ivory); color: var(--ivory-ink); border-color: var(--ivory); font-weight: 600; }
+    .wb-label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 6px; }
+    textarea {
+      width: 100%; min-height: 175px; flex: 1; resize: vertical; margin-bottom: 12px;
+      background: #070709; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--border-accent); }
+    .wb-out-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .latency-pill {
+      font-family: var(--font-mono); font-size: 11px; color: var(--teal);
+      padding: 3px 8px; border-radius: 999px; background: rgba(45,212,191,0.09); border: 1px solid rgba(45,212,191,0.28);
+    }
+    .wb-output { flex: 1; max-height: 360px; overflow: auto; }
+    .studio-banner {
+      display: none; margin-bottom: 10px; padding: 10px 13px; border-radius: 10px;
+      background: rgba(45, 212, 191, 0.09); border: 1px solid rgba(45, 212, 191, 0.34);
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px;
+    }
+
+    /* Reference Grid */
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 36px; }
     .tool-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px;
     }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .tool-head code { color: var(--accent); font-weight: 700; font-size: 13px; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .tool-head code { font-family: var(--font-mono); color: #ffffff; font-weight: 600; font-size: 12.5px; }
     .badge-ro {
-      font-size: 10px; padding: 2px 7px; border-radius: 999px; color: var(--muted);
-      border: 1px solid var(--border); background: rgba(15,23,42,0.7);
+      font-family: var(--font-mono); font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      color: var(--muted); border: 1px solid var(--border); background: rgba(255,255,255,0.03);
     }
-    .tool-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
-    .playground { margin-bottom: 36px; }
-    .pg-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
-    select, textarea {
-      background: rgba(5, 8, 15, 0.9); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
-    }
-    textarea { width: 100%; min-height: 115px; resize: vertical; margin-bottom: 10px; }
-    .pg-output { max-height: 360px; overflow: auto; }
-    .studio-link-banner {
-      display: none; margin: 10px 0; padding: 10px 14px; border-radius: 9px;
-      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
-      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    }
-    footer {
-      border-top: 1px solid var(--border); padding: 24px 20px; text-align: center;
-      color: var(--muted); font-size: 13px;
-    }
-    .appwrite-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
-      background: rgba(253, 54, 110, 0.1); border: 1px solid rgba(253, 54, 110, 0.32);
-      color: #ffdbe6; font-weight: 600; font-size: 12px; margin-left: 8px;
+    .tool-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    @media (max-width: 900px) {
+      .workbench { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-inner">
-      <a class="brand" href="/"><span class="brand-mark">MH</span><span>MakeHuman Three.js</span></a>
-      <nav>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="mh-brand" href="/"><span class="mh-mark">MH</span><span>MakeHuman Three.js</span></a>
+      <nav class="site-nav" aria-label="Primary Navigation">
         <a href="/">Home</a>
         <a href="/studio">3D Studio</a>
-        <a href="/mcp" class="active">MCP Server</a>
+        <a href="/mcp" class="active">/mcp Server</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="https://github.com/lohanidamodar/makehuman-threejs" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn primary" href="/studio">Launch Studio</a>
+        <a href="https://github.com/lohanidamodar/makehuman-threejs" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
+      <div class="site-actions">
+        <a class="btn sm primary" href="/studio">Open Studio</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <span class="eyebrow">● Streamable HTTP MCP · Protocol ${escapeHtml(MCP_PROTOCOL_VERSION)}</span>
-    <h1>MakeHuman HM08 MCP Server</h1>
-    <p class="lead">
-      Connect AI agents directly to MakeHuman's CC0 HM08 topology, 250 morph targets, 163-bone <code>rig.default</code> skeleton,
-      and 181 CC0 clothes &amp; hairstyles. Every tool executes against the real Three.js &amp; HM08 math engine and returns
-      live <code>/studio?config=...</code> 3D preview links.
-    </p>
+    <div class="hero-top">
+      <span class="status-tag"><span class="dot"></span>Streamable HTTP MCP · Protocol ${escapeHtml(MCP_PROTOCOL_VERSION)}</span>
+      <h1>MakeHuman HM08 MCP Console</h1>
+      <p class="lead">
+        Connect AI agents directly to MakeHuman's CC0 <code>hm08</code> topology, 250 morph targets, 163-bone
+        <code>rig.default</code> skeleton, and 181 CC0 wardrobe assets. Every tool executes real HM08 math on the server and
+        returns live <code>/studio?config=...</code> 3D character links.
+      </p>
+    </div>
 
-    <div class="endpoint-box">
-      <div>
-        <span class="method-pill">POST / GET</span>
+    <div class="endpoint-bar">
+      <div class="endpoint-left">
+        <span class="verb-pill">POST / GET / DELETE</span>
         <span class="endpoint-url" id="mcpUrlText">${escapeHtml(endpoint)}</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn primary" id="btnCopyUrl">Copy Endpoint URL</button>
-        <a class="btn" href="/.well-known/mcp.json">mcp.json</a>
-        <a class="btn" href="/llms-full.txt">llms-full.txt</a>
+        <button class="btn sm primary" id="btnCopyUrl">Copy Endpoint</button>
+        <a class="btn sm" href="/.well-known/mcp.json">mcp.json</a>
+        <a class="btn sm" href="/llms-full.txt">llms-full.txt</a>
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="panel">
-        <h2>Remote Streamable HTTP Config (Antigravity, Cursor, Claude, VS Code)</h2>
-        <pre><code>${escapeHtml(clientConfig)}</code></pre>
+    <div class="frame">
+      <div class="frame-head">
+        <div class="cfg-tabs">
+          <button class="cfg-tab active" data-cfg="http">Streamable HTTP (Antigravity / Cursor / Claude / VS Code)</button>
+          <button class="cfg-tab" data-cfg="stdio">Local Stdio CLI</button>
+          <button class="cfg-tab" data-cfg="curl">cURL</button>
+        </div>
+        <button class="btn sm" id="btnCopyCfg">Copy Snippet</button>
       </div>
-      <div class="panel">
-        <h2>Local Stdio CLI Config (Offline / Local Repo)</h2>
-        <pre><code>${escapeHtml(stdioConfig)}</code></pre>
+      <div class="frame-body">
+        <div class="cfg-pane active" data-cfg-pane="http"><pre><code>${escapeHtml(clientConfig)}</code></pre></div>
+        <div class="cfg-pane" data-cfg-pane="stdio"><pre><code>${escapeHtml(stdioConfig)}</code></pre></div>
+        <div class="cfg-pane" data-cfg-pane="curl"><pre><code>${escapeHtml(curlExample)}</code></pre></div>
       </div>
     </div>
 
-    <div class="panel playground">
-      <h2>Live <code>POST /mcp</code> Tool Playground</h2>
-      <div class="pg-controls">
-        <select id="toolSelect" aria-label="Select MCP tool">
-          ${MCP_TOOLS.map((t) => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`).join("")}
-        </select>
-        <button class="btn primary" id="btnRunTool">Run Live POST /mcp</button>
-        <span id="runStatus" style="color:var(--muted);font-size:12px"></span>
+    <h2 class="sec-title">Live <code>POST /mcp</code> Tool Workbench</h2>
+    <div class="workbench">
+      <div class="wb-panel">
+        <span class="wb-label">1. Choose MCP Tool</span>
+        <div class="wb-tool-list" id="wbToolList">
+          ${MCP_TOOLS.map((t) => `<button class="wb-tool-btn${t.name === "design_character" ? " active" : ""}" data-tool="${escapeHtml(t.name)}">${escapeHtml(t.name)}</button>`).join("")}
+        </div>
+        <span class="wb-label">2. JSON Arguments</span>
+        <textarea id="toolArgs" aria-label="Tool JSON arguments"></textarea>
+        <button class="btn primary" id="btnRunTool">Execute Live POST /mcp →</button>
       </div>
-      <textarea id="toolArgs" aria-label="Tool JSON arguments"></textarea>
-      <div id="studioBanner" class="studio-link-banner">
-        <span>Generated live 3D character preview ready:</span>
-        <a id="studioBannerLink" class="btn primary" href="/studio" target="_blank">Open Character in /studio →</a>
+
+      <div class="wb-panel">
+        <div class="wb-out-head">
+          <span class="wb-label" style="margin:0">JSON-RPC 2.0 Response</span>
+          <span id="runStatus" class="latency-pill">Ready</span>
+        </div>
+        <div id="studioBanner" class="studio-banner">
+          <span>Live 3D character generated:</span>
+          <a id="studioBannerLink" class="btn sm primary" href="/studio" target="_blank">Open in /studio →</a>
+        </div>
+        <pre class="wb-output"><code id="toolOutput">// Click "Execute Live POST /mcp" to invoke this server live</code></pre>
       </div>
-      <pre class="pg-output"><code id="toolOutput">// Click "Run Live POST /mcp" to invoke this server live via JSON-RPC 2.0</code></pre>
     </div>
 
-    <h2>Available MCP Tools (${MCP_TOOLS.length})</h2>
+    <h2 class="sec-title">Tools Reference (${MCP_TOOLS.length})</h2>
     <div class="tool-grid">${toolsRows}</div>
 
-    <h2>MCP Resources (${MCP_RESOURCES.length}) &amp; Prompts (${MCP_PROMPTS.length})</h2>
+    <h2 class="sec-title">Resources (${MCP_RESOURCES.length}) &amp; Prompts (${MCP_PROMPTS.length})</h2>
     <div class="tool-grid">${resourcesRows}</div>
-
-    <div class="panel">
-      <h2>Direct cURL Example</h2>
-      <pre><code>${escapeHtml(curlExample)}</code></pre>
-    </div>
   </main>
 
-  <footer>
-    <span>
-      MIT Code · 3D Assets by the
-      <a href="https://www.makehumancommunity.org/" target="_blank" rel="noopener">MakeHuman Project</a>
-      (CC0 1.0) · Built with Antigravity &amp; Gemini Neon
-    </span>
-    <a class="appwrite-pill" href="https://appwrite.io" target="_blank" rel="noopener">Powered by <strong>Appwrite</strong></a>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        MIT Code · 3D Assets by the
+        <a href="https://www.makehumancommunity.org/" target="_blank" rel="noopener noreferrer" style="color:#d4d4dc">MakeHuman Project</a>
+        (CC0 1.0) · Built with <strong style="color:#d4d4dc">Google Antigravity</strong> &amp; <strong style="color:#d4d4dc">Gemini Neon</strong>
+      </div>
+      <div class="site-footer-links">
+        <a href="/">Home</a>
+        <a href="/studio">Studio</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a class="appwrite-badge" href="https://appwrite.io" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5C6.75 2.5 2.5 6.75 2.5 12S6.75 21.5 12 21.5h9.5v-4.2H12a5.3 5.3 0 1 1 5.3-5.3c0 1.15-.37 2.22-1 3.09h4.6A9.45 9.45 0 0 0 21.5 12c0-5.25-4.25-9.5-9.5-9.5Z" fill="#FD366E"/>
+          </svg>
+          <span>Powered by <strong>Appwrite</strong></span>
+        </a>
+      </div>
+    </div>
   </footer>
 
   <script>
     const SAMPLES = ${JSON.stringify(samplePayloads)};
-    const toolSelect = document.getElementById("toolSelect");
+    let activeTool = "design_character";
     const toolArgs = document.getElementById("toolArgs");
     const toolOutput = document.getElementById("toolOutput");
     const runStatus = document.getElementById("runStatus");
     const studioBanner = document.getElementById("studioBanner");
     const studioBannerLink = document.getElementById("studioBannerLink");
 
-    function loadSample() {
-      const name = toolSelect.value;
+    function selectTool(name) {
+      activeTool = name;
+      document.querySelectorAll(".wb-tool-btn").forEach((b) => b.classList.toggle("active", b.dataset.tool === name));
       toolArgs.value = JSON.stringify(SAMPLES[name] || {}, null, 2);
       studioBanner.style.display = "none";
     }
-    toolSelect.value = "design_character";
-    loadSample();
-    toolSelect.addEventListener("change", loadSample);
+    selectTool("design_character");
+    document.querySelectorAll(".wb-tool-btn").forEach((b) => {
+      b.addEventListener("click", () => selectTool(b.dataset.tool));
+    });
+
+    document.querySelectorAll(".cfg-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const k = tab.dataset.cfg;
+        document.querySelectorAll(".cfg-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".cfg-pane").forEach((p) => p.classList.toggle("active", p.dataset.cfgPane === k));
+      });
+    });
 
     document.getElementById("btnCopyUrl").addEventListener("click", async (e) => {
       await navigator.clipboard.writeText(document.getElementById("mcpUrlText").textContent);
       e.target.textContent = "Copied!";
-      setTimeout(() => (e.target.textContent = "Copy Endpoint URL"), 1600);
+      setTimeout(() => (e.target.textContent = "Copy Endpoint"), 1500);
+    });
+
+    document.getElementById("btnCopyCfg").addEventListener("click", async (e) => {
+      const code = document.querySelector(".cfg-pane.active code");
+      if (code) await navigator.clipboard.writeText(code.textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy Snippet"), 1500);
     });
 
     document.getElementById("btnRunTool").addEventListener("click", async () => {
@@ -423,7 +488,7 @@ function renderMcpExplorerHtml(origin) {
         toolOutput.textContent = "Invalid JSON arguments: " + err.message;
         return;
       }
-      runStatus.textContent = "Calling POST /mcp ...";
+      runStatus.textContent = "Executing...";
       studioBanner.style.display = "none";
       const t0 = performance.now();
       try {
@@ -434,7 +499,7 @@ function renderMcpExplorerHtml(origin) {
             jsonrpc: "2.0",
             id: Date.now(),
             method: "tools/call",
-            params: { name: toolSelect.value, arguments: args },
+            params: { name: activeTool, arguments: args },
           }),
         });
         const data = await res.json();
@@ -447,7 +512,7 @@ function renderMcpExplorerHtml(origin) {
           studioBanner.style.display = "flex";
         }
       } catch (err) {
-        runStatus.textContent = "Request failed";
+        runStatus.textContent = "Error";
         toolOutput.textContent = String(err);
       }
     });

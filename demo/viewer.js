@@ -157,10 +157,10 @@ controls.addEventListener("start", () => {
   camGoalTarget = null;
 });
 
-// 3-point studio lighting
-scene.add(new THREE.HemisphereLight(0xeef6ff, 0x263042, 0.98));
+// 3-point neutral atelier photography studio lighting (color-accurate for skin & fabrics)
+scene.add(new THREE.HemisphereLight(0xf6f4f0, 0x1d1d22, 0.96));
 
-const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.05);
+const keyLight = new THREE.DirectionalLight(0xfff6ec, 2.08);
 keyLight.position.set(2.1, 3.2, 2.7);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(2048, 2048);
@@ -173,24 +173,24 @@ keyLight.shadow.camera.bottom = -0.3;
 keyLight.shadow.bias = -0.0005;
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight(0x7cc8ff, 1.15);
+const rimLight = new THREE.DirectionalLight(0xc2d8ff, 1.05);
 rimLight.position.set(-2.3, 2.2, -2.4);
 scene.add(rimLight);
 
-const fillLight = new THREE.DirectionalLight(0xffd7bd, 0.52);
+const fillLight = new THREE.DirectionalLight(0xffdec8, 0.56);
 fillLight.position.set(-2.1, 0.9, 1.8);
 scene.add(fillLight);
 
-// Studio floor
+// Matte obsidian cyclorama studio floor & subtle architectural grid
 const floor = new THREE.Mesh(
-  new THREE.CircleGeometry(3.0, 64),
-  new THREE.MeshStandardMaterial({ color: 0x0e1524, roughness: 0.92, metalness: 0.06 })
+  new THREE.CircleGeometry(3.2, 72),
+  new THREE.MeshStandardMaterial({ color: 0x111115, roughness: 0.94, metalness: 0.04 })
 );
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 scene.add(floor);
 
-const grid = new THREE.GridHelper(3.4, 34, 0x2b3952, 0x182235);
+const grid = new THREE.GridHelper(3.4, 34, 0x2b2b33, 0x19191f);
 grid.position.y = 0.001;
 scene.add(grid);
 
