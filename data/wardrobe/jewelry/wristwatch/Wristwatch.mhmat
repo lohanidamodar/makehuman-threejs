@@ -1,0 +1,24 @@
+# MakeHuman2 Material definition for Wristwatch
+name Wristwatch
+description Wristwatch material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.5 0.5 0.5
+specularColor 0.3 0.3 0.3
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.24
+roughnessFactor 0.23
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture Wristwatch_diffuse.jpg
+normalmapTexture Wristwatch_normal.jpg
+normalmapIntensity 1.0
+aomapIntensity 1.6
+
+
+shader pbr
+
+

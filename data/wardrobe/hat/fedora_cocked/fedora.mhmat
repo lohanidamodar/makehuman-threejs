@@ -1,0 +1,24 @@
+# MakeHuman2 Material definition for FedoraMaterial
+name FedoraMaterial
+description FedoraMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.9686 0.9686 0.9686
+specularColor 0.0275 0.0275 0.0275
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.9
+
+transparent False
+alphaToCoverage True
+backfaceCull True
+
+diffuseTexture fedora_diffuse.png
+normalmapTexture fedora_normal.png
+normalmapIntensity 1.0
+aomapIntensity 1.6
+
+
+shader pbr
+
+

@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for eyebrowvkgMaterial
+name eyebrowvkgMaterial
+description eyebrowvkgMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0 0.0 0.0
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 1.0
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture eyebrowVKG.png
+aomapIntensity 1.0
+
+
+shader pbr
+
+

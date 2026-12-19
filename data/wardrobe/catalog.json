@@ -1,0 +1,2778 @@
+{
+  "license": "CC0-1.0",
+  "basemesh": "hm08",
+  "totalItems": 182,
+  "items": [
+    {
+      "id": "top:male_crude_tshirt",
+      "slot": "top",
+      "name": "Basic T-Shirt",
+      "mhclo": "top/male_crude_tshirt/crude_male_shirt.mhclo",
+      "obj": "top/male_crude_tshirt/crude_male_shirt.obj",
+      "mhmat": "top/male_crude_tshirt/crude_male_shirt.mhmat",
+      "textures": [
+        "top/male_crude_tshirt/crude_male_tex.webp"
+      ],
+      "resolvedDiffuse": "top/male_crude_tshirt/crude_male_tex.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#3b82f6"
+    },
+    {
+      "id": "top:crude_female_tshirt",
+      "slot": "top",
+      "name": "Fitted Tee",
+      "mhclo": "top/crude_female_tshirt/crudefemaletshirt.mhclo",
+      "obj": "top/crude_female_tshirt/crudefemaletshirt.obj",
+      "mhmat": "top/crude_female_tshirt/crudefemaletshirt.mhmat",
+      "textures": [
+        "top/crude_female_tshirt/CrudeFemaleTshirtDiffuse.webp"
+      ],
+      "resolvedDiffuse": "top/crude_female_tshirt/CrudeFemaleTshirtDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ec4899"
+    },
+    {
+      "id": "top:male_crude_labcoat",
+      "slot": "top",
+      "name": "Lab Coat",
+      "mhclo": "top/male_crude_labcoat/male_crude_labcoatop.mhclo",
+      "obj": "top/male_crude_labcoat/male_crude_labcoatop.obj",
+      "mhmat": "top/male_crude_labcoat/male_crude_labcoatop.mhmat",
+      "textures": [
+        "top/male_crude_labcoat/whiteclothtile.webp"
+      ],
+      "resolvedDiffuse": "top/male_crude_labcoat/whiteclothtile.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#f1f5f9"
+    },
+    {
+      "id": "top:crude_lab_coat_open_female",
+      "slot": "top",
+      "name": "Lab Coat (Fitted)",
+      "mhclo": "top/crude_lab_coat_open_female/crudelabcoatopen.mhclo",
+      "obj": "top/crude_lab_coat_open_female/crudelabcoatopen.obj",
+      "mhmat": "top/crude_lab_coat_open_female/crudelabcoatopen.mhmat",
+      "textures": [
+        "top/crude_lab_coat_open_female/CrudeLabCoatOpenDiffuse.webp"
+      ],
+      "resolvedDiffuse": "top/crude_lab_coat_open_female/CrudeLabCoatOpenDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#f8fafc"
+    },
+    {
+      "id": "top:crude_bra",
+      "slot": "top",
+      "name": "Sports Top",
+      "mhclo": "top/crude_bra/crudebra.mhclo",
+      "obj": "top/crude_bra/crudebra.obj",
+      "mhmat": "top/crude_bra/crudebra.mhmat",
+      "textures": [
+        "top/crude_bra/CrudeBraDiffuse.webp"
+      ],
+      "resolvedDiffuse": "top/crude_bra/CrudeBraDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#e11d48"
+    },
+    {
+      "id": "bottom:crude_loose_pants",
+      "slot": "bottom",
+      "name": "Relaxed Pants",
+      "mhclo": "bottom/crude_loose_pants/crudeloosepants.mhclo",
+      "obj": "bottom/crude_loose_pants/crudeloosepants.obj",
+      "mhmat": "bottom/crude_loose_pants/crudeloosepants.mhmat",
+      "textures": [
+        "bottom/crude_loose_pants/CrudeLoosePantsDiffuse.webp"
+      ],
+      "resolvedDiffuse": "bottom/crude_loose_pants/CrudeLoosePantsDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#334155"
+    },
+    {
+      "id": "bottom:crude_leggings",
+      "slot": "bottom",
+      "name": "Leggings",
+      "mhclo": "bottom/crude_leggings/crudeleggings.mhclo",
+      "obj": "bottom/crude_leggings/crudeleggings.obj",
+      "mhmat": "bottom/crude_leggings/crudeleggings.mhmat",
+      "textures": [
+        "bottom/crude_leggings/CrudeLeggingsDiffuse.webp"
+      ],
+      "resolvedDiffuse": "bottom/crude_leggings/CrudeLeggingsDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#1e293b"
+    },
+    {
+      "id": "bottom:crude_female_underwear",
+      "slot": "bottom",
+      "name": "Athletic Briefs",
+      "mhclo": "bottom/crude_female_underwear/crudefemaleunderwear.mhclo",
+      "obj": "bottom/crude_female_underwear/crudefemaleunderwear.obj",
+      "mhmat": "bottom/crude_female_underwear/crudefemaleunderwear.mhmat",
+      "textures": [
+        "bottom/crude_female_underwear/CrudeFemaleUnderwearDiffuse.webp"
+      ],
+      "resolvedDiffuse": "bottom/crude_female_underwear/CrudeFemaleUnderwearDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#475569"
+    },
+    {
+      "id": "dress:crude_gown",
+      "slot": "dress",
+      "name": "Evening Gown",
+      "mhclo": "dress/crude_gown/crudegown.mhclo",
+      "obj": "dress/crude_gown/crudegown.obj",
+      "mhmat": "dress/crude_gown/crudegown.mhmat",
+      "textures": [
+        "dress/crude_gown/CrudeGown.webp"
+      ],
+      "resolvedDiffuse": "dress/crude_gown/CrudeGown.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#7c3aed"
+    },
+    {
+      "id": "outfit:crude_swimsuit",
+      "slot": "outfit",
+      "name": "One-Piece Swimsuit",
+      "mhclo": "outfit/crude_swimsuit/crudeswimsuit.mhclo",
+      "obj": "outfit/crude_swimsuit/crudeswimsuit.obj",
+      "mhmat": "outfit/crude_swimsuit/crudeswimsuit.mhmat",
+      "textures": [
+        "outfit/crude_swimsuit/CrudeSwimSuitDiffuse.webp"
+      ],
+      "resolvedDiffuse": "outfit/crude_swimsuit/CrudeSwimSuitDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#0284c7"
+    },
+    {
+      "id": "socks:crude_high_socks",
+      "slot": "socks",
+      "name": "Knee-High Socks",
+      "mhclo": "socks/crude_high_socks/crudehighsocks.mhclo",
+      "obj": "socks/crude_high_socks/crudehighsocks.obj",
+      "mhmat": "socks/crude_high_socks/crudehighsocks.mhmat",
+      "textures": [
+        "socks/crude_high_socks/CrudeHighSocksDiffuse.webp"
+      ],
+      "resolvedDiffuse": "socks/crude_high_socks/CrudeHighSocksDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#f1f5f9"
+    },
+    {
+      "id": "socks:crude_low_socks",
+      "slot": "socks",
+      "name": "Ankle Socks",
+      "mhclo": "socks/crude_low_socks/crudelowsocks.mhclo",
+      "obj": "socks/crude_low_socks/crudelowsocks.obj",
+      "mhmat": "socks/crude_low_socks/crudelowsocks.mhmat",
+      "textures": [
+        "socks/crude_low_socks/CrudeLowSocksDiffuse.webp"
+      ],
+      "resolvedDiffuse": "socks/crude_low_socks/CrudeLowSocksDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#e2e8f0"
+    },
+    {
+      "id": "hat:crude_hat",
+      "slot": "hat",
+      "name": "Casual Cap",
+      "mhclo": "hat/crude_hat/crudehat.mhclo",
+      "obj": "hat/crude_hat/crudehat.obj",
+      "mhmat": "hat/crude_hat/crudehat.mhmat",
+      "textures": [
+        "hat/crude_hat/CrudeHatDiffuse.webp"
+      ],
+      "resolvedDiffuse": "hat/crude_hat/CrudeHatDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#475569"
+    },
+    {
+      "id": "gloves:crude_gloves",
+      "slot": "gloves",
+      "name": "Classic Gloves",
+      "mhclo": "gloves/crude_gloves/crudegloves.mhclo",
+      "obj": "gloves/crude_gloves/crudegloves.obj",
+      "mhmat": "gloves/crude_gloves/crudegloves.mhmat",
+      "textures": [
+        "gloves/crude_gloves/CrudeGlovesDiffuse.webp"
+      ],
+      "resolvedDiffuse": "gloves/crude_gloves/CrudeGlovesDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#334155"
+    },
+    {
+      "id": "gloves:crude_long_gloves",
+      "slot": "gloves",
+      "name": "Opera Gloves",
+      "mhclo": "gloves/crude_long_gloves/crudelonggloves.mhclo",
+      "obj": "gloves/crude_long_gloves/crudelonggloves.obj",
+      "mhmat": "gloves/crude_long_gloves/crudelonggloves.mhmat",
+      "textures": [
+        "gloves/crude_long_gloves/CrudeLongGlovesDiffuse.webp"
+      ],
+      "resolvedDiffuse": "gloves/crude_long_gloves/CrudeLongGlovesDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#1e293b"
+    },
+    {
+      "id": "glasses:crude_lab_glasses",
+      "slot": "glasses",
+      "name": "Lab Glasses",
+      "mhclo": "glasses/crude_lab_glasses/crudelabglasses.mhclo",
+      "obj": "glasses/crude_lab_glasses/crudelabglasses.obj",
+      "mhmat": "glasses/crude_lab_glasses/crudelabglasses.mhmat",
+      "textures": [
+        "glasses/crude_lab_glasses/CrudeLabGlassesDiffuse.webp"
+      ],
+      "resolvedDiffuse": "glasses/crude_lab_glasses/CrudeLabGlassesDiffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#cbd5e1"
+    },
+    {
+      "id": "hair:short01",
+      "slot": "hair",
+      "name": "Short Classic",
+      "mhclo": "hair/short01/short01.mhclo",
+      "obj": "hair/short01/short01.obj",
+      "mhmat": "hair/short01/short01.mhmat",
+      "textures": [
+        "hair/short01/short01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/short01/short01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:short02",
+      "slot": "hair",
+      "name": "Short Swept",
+      "mhclo": "hair/short02/short02.mhclo",
+      "obj": "hair/short02/short02.obj",
+      "mhmat": "hair/short02/short02.mhmat",
+      "textures": [
+        "hair/short02/short02_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/short02/short02_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:short03",
+      "slot": "hair",
+      "name": "Short Side-Part",
+      "mhclo": "hair/short03/short03.mhclo",
+      "obj": "hair/short03/short03.obj",
+      "mhmat": "hair/short03/short03.mhmat",
+      "textures": [
+        "hair/short03/short03_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/short03/short03_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:short04",
+      "slot": "hair",
+      "name": "Short Textured",
+      "mhclo": "hair/short04/short04.mhclo",
+      "obj": "hair/short04/short04.obj",
+      "mhmat": "hair/short04/short04.mhmat",
+      "textures": [
+        "hair/short04/short04_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/short04/short04_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:bob01",
+      "slot": "hair",
+      "name": "Classic Bob",
+      "mhclo": "hair/bob01/bob01.mhclo",
+      "obj": "hair/bob01/bob01.obj",
+      "mhmat": "hair/bob01/bob01.mhmat",
+      "textures": [
+        "hair/bob01/bob01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/bob01/bob01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:bob02",
+      "slot": "hair",
+      "name": "Layered Bob",
+      "mhclo": "hair/bob02/bob02.mhclo",
+      "obj": "hair/bob02/bob02.obj",
+      "mhmat": "hair/bob02/bob02.mhmat",
+      "textures": [
+        "hair/bob02/bob02_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/bob02/bob02_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:long01",
+      "slot": "hair",
+      "name": "Long Flowing",
+      "mhclo": "hair/long01/long01.mhclo",
+      "obj": "hair/long01/long01.obj",
+      "mhmat": "hair/long01/long01.mhmat",
+      "textures": [
+        "hair/long01/long01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/long01/long01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:ponytail01",
+      "slot": "hair",
+      "name": "Ponytail",
+      "mhclo": "hair/ponytail01/ponytail01.mhclo",
+      "obj": "hair/ponytail01/ponytail01.obj",
+      "mhmat": "hair/ponytail01/ponytail01.mhmat",
+      "textures": [
+        "hair/ponytail01/ponytail01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/ponytail01/ponytail01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:braid01",
+      "slot": "hair",
+      "name": "Braid",
+      "mhclo": "hair/braid01/braid01.mhclo",
+      "obj": "hair/braid01/braid01.obj",
+      "mhmat": "hair/braid01/braid01.mhmat",
+      "textures": [
+        "hair/braid01/braid01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/braid01/braid01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:afro01",
+      "slot": "hair",
+      "name": "Afro",
+      "mhclo": "hair/afro01/afro01.mhclo",
+      "obj": "hair/afro01/afro01.obj",
+      "mhmat": "hair/afro01/afro01.mhmat",
+      "textures": [
+        "hair/afro01/afro_diffuse.webp"
+      ],
+      "resolvedDiffuse": "hair/afro01/afro_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_casualsuit01",
+      "slot": "outfit",
+      "name": "Casual Suit 1 (Shirt & Jeans)",
+      "mhclo": "outfit/male_casualsuit01/male_casualsuit01.mhclo",
+      "obj": "outfit/male_casualsuit01/male_casualsuit01.obj",
+      "mhmat": "outfit/male_casualsuit01/male_casualsuit01.mhmat",
+      "textures": [
+        "outfit/male_casualsuit01/male_casualsuit01_ao.webp",
+        "outfit/male_casualsuit01/male_casualsuit01_diffuse.webp",
+        "outfit/male_casualsuit01/male_casualsuit01_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_casualsuit01/male_casualsuit01_diffuse.webp",
+      "resolvedNormal": "outfit/male_casualsuit01/male_casualsuit01_normal.webp",
+      "resolvedAo": "outfit/male_casualsuit01/male_casualsuit01_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_casualsuit02",
+      "slot": "outfit",
+      "name": "Casual Suit 2 (Tee & Jeans)",
+      "mhclo": "outfit/male_casualsuit02/male_casualsuit02.mhclo",
+      "obj": "outfit/male_casualsuit02/male_casualsuit02.obj",
+      "mhmat": "outfit/male_casualsuit02/male_casualsuit02.mhmat",
+      "textures": [
+        "outfit/male_casualsuit02/male_casualsuit02_ao.webp",
+        "outfit/male_casualsuit02/male_casualsuit02_diffuse.webp",
+        "outfit/male_casualsuit02/male_casualsuit02_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_casualsuit02/male_casualsuit02_diffuse.webp",
+      "resolvedNormal": "outfit/male_casualsuit02/male_casualsuit02_normal.webp",
+      "resolvedAo": "outfit/male_casualsuit02/male_casualsuit02_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_casualsuit03",
+      "slot": "outfit",
+      "name": "Casual Suit 3 (Jacket)",
+      "mhclo": "outfit/male_casualsuit03/male_casualsuit03.mhclo",
+      "obj": "outfit/male_casualsuit03/male_casualsuit03.obj",
+      "mhmat": "outfit/male_casualsuit03/male_casualsuit03.mhmat",
+      "textures": [
+        "outfit/male_casualsuit03/male_casualsuit03_ao.webp",
+        "outfit/male_casualsuit03/male_casualsuit03_diffuse.webp",
+        "outfit/male_casualsuit03/male_casualsuit03_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_casualsuit03/male_casualsuit03_diffuse.webp",
+      "resolvedNormal": "outfit/male_casualsuit03/male_casualsuit03_normal.webp",
+      "resolvedAo": "outfit/male_casualsuit03/male_casualsuit03_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_casualsuit04",
+      "slot": "outfit",
+      "name": "Casual Suit 4 (Pullover)",
+      "mhclo": "outfit/male_casualsuit04/male_casualsuit04.mhclo",
+      "obj": "outfit/male_casualsuit04/male_casualsuit04.obj",
+      "mhmat": "outfit/male_casualsuit04/male_casualsuit04.mhmat",
+      "textures": [
+        "outfit/male_casualsuit04/male_casualsuit04_ao.webp",
+        "outfit/male_casualsuit04/male_casualsuit04_diffuse.webp",
+        "outfit/male_casualsuit04/male_casualsuit04_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_casualsuit04/male_casualsuit04_diffuse.webp",
+      "resolvedNormal": "outfit/male_casualsuit04/male_casualsuit04_normal.webp",
+      "resolvedAo": "outfit/male_casualsuit04/male_casualsuit04_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_casualsuit05",
+      "slot": "outfit",
+      "name": "Casual Suit 5 (Polo)",
+      "mhclo": "outfit/male_casualsuit05/male_casualsuit05.mhclo",
+      "obj": "outfit/male_casualsuit05/male_casualsuit05.obj",
+      "mhmat": "outfit/male_casualsuit05/male_casualsuit05.mhmat",
+      "textures": [
+        "outfit/male_casualsuit05/male_casualsuit05_ao.webp",
+        "outfit/male_casualsuit05/male_casualsuit05_diffuse.webp",
+        "outfit/male_casualsuit05/male_casualsuit05_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_casualsuit05/male_casualsuit05_diffuse.webp",
+      "resolvedNormal": "outfit/male_casualsuit05/male_casualsuit05_normal.webp",
+      "resolvedAo": "outfit/male_casualsuit05/male_casualsuit05_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_casualsuit06",
+      "slot": "outfit",
+      "name": "Casual Suit 6 (Sweater)",
+      "mhclo": "outfit/male_casualsuit06/male_casualsuit06.mhclo",
+      "obj": "outfit/male_casualsuit06/male_casualsuit06.obj",
+      "mhmat": "outfit/male_casualsuit06/male_casualsuit06.mhmat",
+      "textures": [
+        "outfit/male_casualsuit06/male_casualsuit06_ao.webp",
+        "outfit/male_casualsuit06/male_casualsuit06_diffuse.webp",
+        "outfit/male_casualsuit06/male_casualsuit06_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_casualsuit06/male_casualsuit06_diffuse.webp",
+      "resolvedNormal": "outfit/male_casualsuit06/male_casualsuit06_normal.webp",
+      "resolvedAo": "outfit/male_casualsuit06/male_casualsuit06_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_elegantsuit01",
+      "slot": "outfit",
+      "name": "Formal Business Suit",
+      "mhclo": "outfit/male_elegantsuit01/male_elegantsuit01.mhclo",
+      "obj": "outfit/male_elegantsuit01/male_elegantsuit01.obj",
+      "mhmat": "outfit/male_elegantsuit01/male_elegantsuit01.mhmat",
+      "textures": [
+        "outfit/male_elegantsuit01/male_elegantsuit01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_elegantsuit01/male_elegantsuit01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:male_worksuit01",
+      "slot": "outfit",
+      "name": "Work Jacket & Jeans",
+      "mhclo": "outfit/male_worksuit01/male_worksuit01.mhclo",
+      "obj": "outfit/male_worksuit01/male_worksuit01.obj",
+      "mhmat": "outfit/male_worksuit01/male_worksuit01.mhmat",
+      "textures": [
+        "outfit/male_worksuit01/male_worksuit01_ao.webp",
+        "outfit/male_worksuit01/male_worksuit01_diffuse.webp",
+        "outfit/male_worksuit01/male_worksuit01_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/male_worksuit01/male_worksuit01_diffuse.webp",
+      "resolvedNormal": "outfit/male_worksuit01/male_worksuit01_normal.webp",
+      "resolvedAo": "outfit/male_worksuit01/male_worksuit01_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:female_casualsuit01",
+      "slot": "outfit",
+      "name": "Casual Top & Jeans",
+      "mhclo": "outfit/female_casualsuit01/female_casualsuit01.mhclo",
+      "obj": "outfit/female_casualsuit01/female_casualsuit01.obj",
+      "mhmat": "outfit/female_casualsuit01/female_casualsuit01.mhmat",
+      "textures": [
+        "outfit/female_casualsuit01/female_casualsuit01_ao.webp",
+        "outfit/female_casualsuit01/female_casualsuit01_diffuse.webp",
+        "outfit/female_casualsuit01/female_casualsuit01_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/female_casualsuit01/female_casualsuit01_diffuse.webp",
+      "resolvedNormal": "outfit/female_casualsuit01/female_casualsuit01_normal.webp",
+      "resolvedAo": "outfit/female_casualsuit01/female_casualsuit01_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:female_casualsuit02",
+      "slot": "outfit",
+      "name": "Casual Jacket & Jeans",
+      "mhclo": "outfit/female_casualsuit02/female_casualsuit02.mhclo",
+      "obj": "outfit/female_casualsuit02/female_casualsuit02.obj",
+      "mhmat": "outfit/female_casualsuit02/female_casualsuit02.mhmat",
+      "textures": [
+        "outfit/female_casualsuit02/female_casualsuit02_ao.webp",
+        "outfit/female_casualsuit02/female_casualsuit02_diffuse.webp",
+        "outfit/female_casualsuit02/female_casualsuit02_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/female_casualsuit02/female_casualsuit02_diffuse.webp",
+      "resolvedNormal": "outfit/female_casualsuit02/female_casualsuit02_normal.webp",
+      "resolvedAo": "outfit/female_casualsuit02/female_casualsuit02_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:female_sportsuit01",
+      "slot": "outfit",
+      "name": "Sportswear",
+      "mhclo": "outfit/female_sportsuit01/female_sportsuit01.mhclo",
+      "obj": "outfit/female_sportsuit01/female_sportsuit01.obj",
+      "mhmat": "outfit/female_sportsuit01/female_sportsuit01.mhmat",
+      "textures": [
+        "outfit/female_sportsuit01/female_sportsuit01_ao.webp",
+        "outfit/female_sportsuit01/female_sportsuit01_diffuse.webp",
+        "outfit/female_sportsuit01/female_sportsuit01_normal.webp"
+      ],
+      "resolvedDiffuse": "outfit/female_sportsuit01/female_sportsuit01_diffuse.webp",
+      "resolvedNormal": "outfit/female_sportsuit01/female_sportsuit01_normal.webp",
+      "resolvedAo": "outfit/female_sportsuit01/female_sportsuit01_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:female_elegantsuit01",
+      "slot": "dress",
+      "name": "Elegant Dress",
+      "mhclo": "dress/female_elegantsuit01/female_elegantsuit01.mhclo",
+      "obj": "dress/female_elegantsuit01/female_elegantsuit01.obj",
+      "mhmat": "dress/female_elegantsuit01/female_elegantsuit01.mhmat",
+      "textures": [
+        "dress/female_elegantsuit01/female_elegantsuit01_ao.webp",
+        "dress/female_elegantsuit01/female_elegantsuit01_diffuse.webp",
+        "dress/female_elegantsuit01/female_elegantsuit01_normal.webp"
+      ],
+      "resolvedDiffuse": "dress/female_elegantsuit01/female_elegantsuit01_diffuse.webp",
+      "resolvedNormal": "dress/female_elegantsuit01/female_elegantsuit01_normal.webp",
+      "resolvedAo": "dress/female_elegantsuit01/female_elegantsuit01_ao.webp",
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:shoes01",
+      "slot": "shoes",
+      "name": "Classic Oxfords",
+      "mhclo": "shoes/shoes01/shoes01.mhclo",
+      "obj": "shoes/shoes01/shoes01.obj",
+      "mhmat": "shoes/shoes01/shoes01.mhmat",
+      "textures": [
+        "shoes/shoes01/shoes01_diffuse.webp",
+        "shoes/shoes01/shoes01_normal.webp"
+      ],
+      "resolvedDiffuse": "shoes/shoes01/shoes01_diffuse.webp",
+      "resolvedNormal": "shoes/shoes01/shoes01_normal.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:shoes02",
+      "slot": "shoes",
+      "name": "Sneakers",
+      "mhclo": "shoes/shoes02/shoes02.mhclo",
+      "obj": "shoes/shoes02/shoes02.obj",
+      "mhmat": "shoes/shoes02/shoes02.mhmat",
+      "textures": [
+        "shoes/shoes02/shoes02_diffuse.webp"
+      ],
+      "resolvedDiffuse": "shoes/shoes02/shoes02_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:shoes03",
+      "slot": "shoes",
+      "name": "Formal Shoes",
+      "mhclo": "shoes/shoes03/shoes03.mhclo",
+      "obj": "shoes/shoes03/shoes03.obj",
+      "mhmat": "shoes/shoes03/shoes03.mhmat",
+      "textures": [
+        "shoes/shoes03/shoes03_diffuse.webp"
+      ],
+      "resolvedDiffuse": "shoes/shoes03/shoes03_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:shoes04",
+      "slot": "shoes",
+      "name": "Ankle Boots",
+      "mhclo": "shoes/shoes04/shoes04.mhclo",
+      "obj": "shoes/shoes04/shoes04.obj",
+      "mhmat": "shoes/shoes04/shoes04.mhmat",
+      "textures": [
+        "shoes/shoes04/shoes04_diffuse.webp",
+        "shoes/shoes04/shoes04_normal.webp"
+      ],
+      "resolvedDiffuse": "shoes/shoes04/shoes04_diffuse.webp",
+      "resolvedNormal": "shoes/shoes04/shoes04_normal.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:shoes05",
+      "slot": "shoes",
+      "name": "Combat Boots",
+      "mhclo": "shoes/shoes05/shoes05.mhclo",
+      "obj": "shoes/shoes05/shoes05.obj",
+      "mhmat": "shoes/shoes05/shoes05.mhmat",
+      "textures": [
+        "shoes/shoes05/shoes05_diffuse.webp"
+      ],
+      "resolvedDiffuse": "shoes/shoes05/shoes05_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:shoes06",
+      "slot": "shoes",
+      "name": "Athletic Runners",
+      "mhclo": "shoes/shoes06/shoes06.mhclo",
+      "obj": "shoes/shoes06/shoes06.obj",
+      "mhmat": "shoes/shoes06/shoes06.mhmat",
+      "textures": [
+        "shoes/shoes06/shoes06_diffuse.webp"
+      ],
+      "resolvedDiffuse": "shoes/shoes06/shoes06_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hat:fedora01",
+      "slot": "hat",
+      "name": "Fedora Hat",
+      "mhclo": "hat/fedora01/fedora01.mhclo",
+      "obj": "hat/fedora01/fedora.obj",
+      "mhmat": "hat/fedora01/fedora.mhmat",
+      "textures": [
+        "hat/fedora01/fedora_diffuse.webp",
+        "hat/fedora01/fedora_normal.webp"
+      ],
+      "resolvedDiffuse": "hat/fedora01/fedora_diffuse.webp",
+      "resolvedNormal": "hat/fedora01/fedora_normal.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hat:fedora_cocked",
+      "slot": "hat",
+      "name": "Tilted Fedora",
+      "mhclo": "hat/fedora_cocked/fedora_cocked.mhclo",
+      "obj": "hat/fedora_cocked/fedora_cocked.obj",
+      "mhmat": "hat/fedora_cocked/fedora.mhmat",
+      "textures": [
+        "hat/fedora_cocked/fedora_diffuse.webp",
+        "hat/fedora_cocked/fedora_normal.webp"
+      ],
+      "resolvedDiffuse": "hat/fedora_cocked/fedora_diffuse.webp",
+      "resolvedNormal": "hat/fedora_cocked/fedora_normal.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyebrows:eyebrow001",
+      "slot": "eyebrows",
+      "name": "Natural Brows",
+      "mhclo": "eyebrows/eyebrow001/eyebrow001.mhclo",
+      "obj": "eyebrows/eyebrow001/eyebrow001.obj",
+      "mhmat": "eyebrows/eyebrow001/eyebrow001.mhmat",
+      "textures": [
+        "eyebrows/eyebrow001/eyebrow001.webp"
+      ],
+      "resolvedDiffuse": "eyebrows/eyebrow001/eyebrow001.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyebrows:eyebrow002",
+      "slot": "eyebrows",
+      "name": "Arched Brows",
+      "mhclo": "eyebrows/eyebrow002/eyebrow002.mhclo",
+      "obj": "eyebrows/eyebrow002/eyebrow002.obj",
+      "mhmat": "eyebrows/eyebrow002/eyebrow002.mhmat",
+      "textures": [
+        "eyebrows/eyebrow002/eyebrow002.webp"
+      ],
+      "resolvedDiffuse": "eyebrows/eyebrow002/eyebrow002.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyebrows:eyebrow004",
+      "slot": "eyebrows",
+      "name": "Soft Brows",
+      "mhclo": "eyebrows/eyebrow004/eyebrow004.mhclo",
+      "obj": "eyebrows/eyebrow004/eyebrow004.obj",
+      "mhmat": "eyebrows/eyebrow004/eyebrow004.mhmat",
+      "textures": [
+        "eyebrows/eyebrow004/eyebrow004.webp"
+      ],
+      "resolvedDiffuse": "eyebrows/eyebrow004/eyebrow004.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyebrows:eyebrow006",
+      "slot": "eyebrows",
+      "name": "Defined Brows",
+      "mhclo": "eyebrows/eyebrow006/eyebrow006.mhclo",
+      "obj": "eyebrows/eyebrow006/eyebrow006.obj",
+      "mhmat": "eyebrows/eyebrow006/eyebrow006.mhmat",
+      "textures": [
+        "eyebrows/eyebrow006/eyebrow006.webp"
+      ],
+      "resolvedDiffuse": "eyebrows/eyebrow006/eyebrow006.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyebrows:eyebrow007",
+      "slot": "eyebrows",
+      "name": "Full Brows",
+      "mhclo": "eyebrows/eyebrow007/eyebrow007.mhclo",
+      "obj": "eyebrows/eyebrow007/eyebrow007.obj",
+      "mhmat": "eyebrows/eyebrow007/eyebrow007.mhmat",
+      "textures": [
+        "eyebrows/eyebrow007/eyebrow007.webp"
+      ],
+      "resolvedDiffuse": "eyebrows/eyebrow007/eyebrow007.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyebrows:eyebrow010",
+      "slot": "eyebrows",
+      "name": "Thick Brows",
+      "mhclo": "eyebrows/eyebrow010/eyebrow010.mhclo",
+      "obj": "eyebrows/eyebrow010/eyebrow010.obj",
+      "mhmat": "eyebrows/eyebrow010/eyebrow010.mhmat",
+      "textures": [
+        "eyebrows/eyebrow010/eyebrow010.webp"
+      ],
+      "resolvedDiffuse": "eyebrows/eyebrow010/eyebrow010.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyes:high-poly",
+      "slot": "eyes",
+      "name": "Realistic Eyes (High-Poly)",
+      "mhclo": "eyes/high-poly/high-poly.mhclo",
+      "obj": "eyes/high-poly/high-poly.obj",
+      "mhmat": null,
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:scalp_viking",
+      "slot": "hair",
+      "name": "Viking Hair",
+      "mhclo": "hair/scalp_viking/scalpviking.mhclo",
+      "obj": "hair/scalp_viking/scalpviking.obj",
+      "mhmat": "hair/scalp_viking/scalpviking.mhmat",
+      "textures": [
+        "hair/scalp_viking/scalpVKG.webp"
+      ],
+      "resolvedDiffuse": "hair/scalp_viking/scalpVKG.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "facial_hair:beard_viking",
+      "slot": "facial_hair",
+      "name": "Viking Beard",
+      "mhclo": "facial_hair/beard_viking/beardviking.mhclo",
+      "obj": "facial_hair/beard_viking/beardviking.obj",
+      "mhmat": "facial_hair/beard_viking/beardviking.mhmat",
+      "textures": [
+        "facial_hair/beard_viking/BeardViking.webp"
+      ],
+      "resolvedDiffuse": "facial_hair/beard_viking/BeardViking.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "facial_hair:moustache_viking",
+      "slot": "facial_hair",
+      "name": "Viking Moustache",
+      "mhclo": "facial_hair/moustache_viking/moustacheviking.mhclo",
+      "obj": "facial_hair/moustache_viking/moustacheviking.obj",
+      "mhmat": "facial_hair/moustache_viking/moustacheviking.mhmat",
+      "textures": [
+        "facial_hair/moustache_viking/MoustacheViking.webp"
+      ],
+      "resolvedDiffuse": "facial_hair/moustache_viking/MoustacheViking.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "eyebrows:eyebrows_vkg",
+      "slot": "eyebrows",
+      "name": "Viking Brows",
+      "mhclo": "eyebrows/eyebrows_vkg/eyebrowvkg.mhclo",
+      "obj": "eyebrows/eyebrows_vkg/eyebrowvkg.obj",
+      "mhmat": "eyebrows/eyebrows_vkg/eyebrowvkg.mhmat",
+      "textures": [
+        "eyebrows/eyebrows_vkg/eyebrowVKG.webp"
+      ],
+      "resolvedDiffuse": "eyebrows/eyebrows_vkg/eyebrowVKG.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:tunic_viking",
+      "slot": "top",
+      "name": "Viking Tunic",
+      "mhclo": "top/tunic_viking/tunicviking.mhclo",
+      "obj": "top/tunic_viking/tunicviking.obj",
+      "mhmat": "top/tunic_viking/tunicviking.mhmat",
+      "textures": [
+        "top/tunic_viking/TUNIC_Viking.webp"
+      ],
+      "resolvedDiffuse": "top/tunic_viking/TUNIC_Viking.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:pants_viking",
+      "slot": "bottom",
+      "name": "Viking Pants",
+      "mhclo": "bottom/pants_viking/pantsviking.mhclo",
+      "obj": "bottom/pants_viking/pantsviking.obj",
+      "mhmat": "bottom/pants_viking/pantsviking.mhmat",
+      "textures": [
+        "bottom/pants_viking/PantsViking.webp"
+      ],
+      "resolvedDiffuse": "bottom/pants_viking/PantsViking.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:boots_viking",
+      "slot": "shoes",
+      "name": "Viking Boots",
+      "mhclo": "shoes/boots_viking/bootsviking.mhclo",
+      "obj": "shoes/boots_viking/bootsviking.obj",
+      "mhmat": "shoes/boots_viking/bootsviking.mhmat",
+      "textures": [
+        "shoes/boots_viking/BootsViking.webp"
+      ],
+      "resolvedDiffuse": "shoes/boots_viking/BootsViking.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:bth_uga_football_player_top",
+      "slot": "top",
+      "name": "Football Jersey (Red)",
+      "mhclo": "top/bth_uga_football_player_top/UGA_Player_Top.mhclo",
+      "obj": "top/bth_uga_football_player_top/UGA_Player_Top.obj",
+      "mhmat": "top/bth_uga_football_player_top/UGA_Player_Top.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:bth_mercer_football_player_top",
+      "slot": "top",
+      "name": "Football Jersey (Orange)",
+      "mhclo": "top/bth_mercer_football_player_top/MercerTop.mhclo",
+      "obj": "top/bth_mercer_football_player_top/MercerTop.obj",
+      "mhmat": "top/bth_mercer_football_player_top/MercerTop.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:bth_shirtwhite",
+      "slot": "top",
+      "name": "Athletic Undershirt",
+      "mhclo": "top/bth_shirtwhite/Shirt_White.mhclo",
+      "obj": "top/bth_shirtwhite/Shirt_White.obj",
+      "mhmat": "top/bth_shirtwhite/Shirt_White.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:bth_football_player_pants",
+      "slot": "bottom",
+      "name": "Football Pants",
+      "mhclo": "bottom/bth_football_player_pants/UGA_Player_Pants3.mhclo",
+      "obj": "bottom/bth_football_player_pants/UGA_Player_Pants3.obj",
+      "mhmat": "bottom/bth_football_player_pants/UGA_Player_Pants3.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "socks:bth_football_player_socks",
+      "slot": "socks",
+      "name": "Athletic Tube Socks",
+      "mhclo": "socks/bth_football_player_socks/Socks2.mhclo",
+      "obj": "socks/bth_football_player_socks/Socks2.obj",
+      "mhmat": "socks/bth_football_player_socks/Socks2.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "jewelry:pearl_necklace",
+      "slot": "jewelry",
+      "name": "Pearl Necklace",
+      "mhclo": "jewelry/pearl_necklace/pearl_necklace.mhclo",
+      "obj": "jewelry/pearl_necklace/pearl_necklace.obj",
+      "mhmat": "jewelry/pearl_necklace/pearl_necklace.mhmat",
+      "textures": [
+        "jewelry/pearl_necklace/Pearl.webp"
+      ],
+      "resolvedDiffuse": "jewelry/pearl_necklace/Pearl.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "jewelry:pearl_earrings",
+      "slot": "jewelry",
+      "name": "Pearl Earrings",
+      "mhclo": "jewelry/pearl_earrings/pearl_earrings.mhclo",
+      "obj": "jewelry/pearl_earrings/pearl_earrings.obj",
+      "mhmat": "jewelry/pearl_earrings/pearl_earrings.mhmat",
+      "textures": [
+        "jewelry/pearl_earrings/Earring.webp"
+      ],
+      "resolvedDiffuse": "jewelry/pearl_earrings/Earring.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "jewelry:diamond_earring_left_01",
+      "slot": "jewelry",
+      "name": "Diamond Stud (L)",
+      "mhclo": "jewelry/diamond_earring_left_01/diamond_ear_ring_l_01.mhclo",
+      "obj": "jewelry/diamond_earring_left_01/diamond_ear_ring_l_01.obj",
+      "mhmat": "jewelry/diamond_earring_left_01/diamond_ear_ring_l_01.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "jewelry:diamond_earring_right_01",
+      "slot": "jewelry",
+      "name": "Diamond Stud (R)",
+      "mhclo": "jewelry/diamond_earring_right_01/diamond_ear_ring_r_01.mhclo",
+      "obj": "jewelry/diamond_earring_right_01/diamond_ear_ring_r_01.obj",
+      "mhmat": "jewelry/diamond_earring_right_01/diamond_ear_ring_r_01.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "jewelry:diamond_ring_01",
+      "slot": "jewelry",
+      "name": "Diamond Ring",
+      "mhclo": "jewelry/diamond_ring_01/diamond_ring_01.mhclo",
+      "obj": "jewelry/diamond_ring_01/diamond_ring_01.obj",
+      "mhmat": "jewelry/diamond_ring_01/diamond_ring_01.mhmat",
+      "textures": [
+        "jewelry/diamond_ring_01/diamond_ring_01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "jewelry/diamond_ring_01/diamond_ring_01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "jewelry:wristbands",
+      "slot": "jewelry",
+      "name": "Wristbands",
+      "mhclo": "jewelry/wristbands/wristbands.mhclo",
+      "obj": "jewelry/wristbands/wristbands.obj",
+      "mhmat": "jewelry/wristbands/wristbands.mhmat",
+      "textures": [
+        "jewelry/wristbands/wristbands.webp"
+      ],
+      "resolvedDiffuse": "jewelry/wristbands/wristbands.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "jewelry:wristwatch",
+      "slot": "jewelry",
+      "name": "Wristwatch",
+      "mhclo": "jewelry/wristwatch/Wristwatch.mhclo",
+      "obj": "jewelry/wristwatch/Wristwatch.obj",
+      "mhmat": "jewelry/wristwatch/Wristwatch.mhmat",
+      "textures": [
+        "jewelry/wristwatch/Wristwatch_diffuse.webp",
+        "jewelry/wristwatch/Wristwatch_normal.webp"
+      ],
+      "resolvedDiffuse": "jewelry/wristwatch/Wristwatch_diffuse.webp",
+      "resolvedNormal": "jewelry/wristwatch/Wristwatch_normal.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:namuhekam_male_polo_shirt",
+      "slot": "top",
+      "name": "Male Polo Shirt",
+      "mhclo": "top/namuhekam_male_polo_shirt/namuhekam_male_polo_shirt.mhclo",
+      "obj": "top/namuhekam_male_polo_shirt/Polo_t-shirt.obj",
+      "mhmat": "top/namuhekam_male_polo_shirt/Polo_t-shirt.mhmat",
+      "textures": [
+        "top/namuhekam_male_polo_shirt/Polo_Base_Color.webp"
+      ],
+      "resolvedDiffuse": "top/namuhekam_male_polo_shirt/Polo_Base_Color.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:skalldyrssuppe_tube_top_funky_colors",
+      "slot": "top",
+      "name": "Tube Top Funky Colors",
+      "mhclo": "top/skalldyrssuppe_tube_top_funky_colors/skalldyrssuppe_tube_top_funky_colors.mhclo",
+      "obj": "top/skalldyrssuppe_tube_top_funky_colors/tube_top.obj",
+      "mhmat": "top/skalldyrssuppe_tube_top_funky_colors/tube_top.mhmat",
+      "textures": [
+        "top/skalldyrssuppe_tube_top_funky_colors/tube_top_diff.webp"
+      ],
+      "resolvedDiffuse": "top/skalldyrssuppe_tube_top_funky_colors/tube_top_diff.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:toigo_basic_tucked_t-shirt",
+      "slot": "top",
+      "name": "Basic Tucked T Shirt",
+      "mhclo": "top/toigo_basic_tucked_t-shirt/toigo_basic_tucked_t-shirt.mhclo",
+      "obj": "top/toigo_basic_tucked_t-shirt/t_shirt_basic_tucked.obj",
+      "mhmat": "top/toigo_basic_tucked_t-shirt/t_shirt_basic_tucked.mhmat",
+      "textures": [
+        "top/toigo_basic_tucked_t-shirt/T-shirt_basic.webp"
+      ],
+      "resolvedDiffuse": "top/toigo_basic_tucked_t-shirt/T-shirt_basic.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:toigo_bodice-style_top",
+      "slot": "top",
+      "name": "Bodice Style Top",
+      "mhclo": "top/toigo_bodice-style_top/toigo_bodice-style_top.mhclo",
+      "obj": "top/toigo_bodice-style_top/bodice_style_top.obj",
+      "mhmat": "top/toigo_bodice-style_top/bodice_style_top.mhmat",
+      "textures": [
+        "top/toigo_bodice-style_top/Bodice-NORM.webp",
+        "top/toigo_bodice-style_top/Bodice.webp"
+      ],
+      "resolvedDiffuse": "top/toigo_bodice-style_top/Bodice.webp",
+      "resolvedNormal": "top/toigo_bodice-style_top/Bodice-NORM.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:toigo_camisole_top",
+      "slot": "top",
+      "name": "Camisole Top",
+      "mhclo": "top/toigo_camisole_top/toigo_camisole_top.mhclo",
+      "obj": "top/toigo_camisole_top/camisole_top.obj",
+      "mhmat": "top/toigo_camisole_top/camisole_top.mhmat",
+      "textures": [
+        "top/toigo_camisole_top/CamisoleTop.webp"
+      ],
+      "resolvedDiffuse": "top/toigo_camisole_top/CamisoleTop.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:toigo_fisherman_sweater",
+      "slot": "top",
+      "name": "Fisherman Sweater",
+      "mhclo": "top/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo",
+      "obj": "top/toigo_fisherman_sweater/sweater_fisherman.obj",
+      "mhmat": "top/toigo_fisherman_sweater/sweater_fisherman.mhmat",
+      "textures": [
+        "top/toigo_fisherman_sweater/shirt-knit.webp"
+      ],
+      "resolvedDiffuse": "top/toigo_fisherman_sweater/shirt-knit.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:toigo_keyhole_tank_top",
+      "slot": "top",
+      "name": "Keyhole Tank Top",
+      "mhclo": "top/toigo_keyhole_tank_top/toigo_keyhole_tank_top.mhclo",
+      "obj": "top/toigo_keyhole_tank_top/tank_keyhole_neck.obj",
+      "mhmat": "top/toigo_keyhole_tank_top/tank_keyhole_neck.mhmat",
+      "textures": [
+        "top/toigo_keyhole_tank_top/Giraffe.webp"
+      ],
+      "resolvedDiffuse": "top/toigo_keyhole_tank_top/Giraffe.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "top:toigo_turtleneck_halter_top",
+      "slot": "top",
+      "name": "Turtleneck Halter Top",
+      "mhclo": "top/toigo_turtleneck_halter_top/toigo_turtleneck_halter_top.mhclo",
+      "obj": "top/toigo_turtleneck_halter_top/turtleneck_halter.obj",
+      "mhmat": "top/toigo_turtleneck_halter_top/turtleneck_halter.mhmat",
+      "textures": [
+        "top/toigo_turtleneck_halter_top/ShadesTex-PINK.webp"
+      ],
+      "resolvedDiffuse": "top/toigo_turtleneck_halter_top/ShadesTex-PINK.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:cortu_cargo_pants",
+      "slot": "bottom",
+      "name": "Cargo Pants",
+      "mhclo": "bottom/cortu_cargo_pants/cortu_cargo_pants.mhclo",
+      "obj": "bottom/cortu_cargo_pants/cargo_pants.obj",
+      "mhmat": "bottom/cortu_cargo_pants/cargo_pants.mhmat",
+      "textures": [
+        "bottom/cortu_cargo_pants/cargo_pants_diff.webp",
+        "bottom/cortu_cargo_pants/cargo_pants_norm.webp"
+      ],
+      "resolvedDiffuse": "bottom/cortu_cargo_pants/cargo_pants_diff.webp",
+      "resolvedNormal": "bottom/cortu_cargo_pants/cargo_pants_norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:cortu_jeans_shorts",
+      "slot": "bottom",
+      "name": "Jeans Shorts",
+      "mhclo": "bottom/cortu_jeans_shorts/cortu_jeans_shorts.mhclo",
+      "obj": "bottom/cortu_jeans_shorts/jean_shorts.obj",
+      "mhmat": "bottom/cortu_jeans_shorts/jean_shorts.mhmat",
+      "textures": [
+        "bottom/cortu_jeans_shorts/jean_shorts_diff.webp",
+        "bottom/cortu_jeans_shorts/jean_shorts_norm.webp"
+      ],
+      "resolvedDiffuse": "bottom/cortu_jeans_shorts/jean_shorts_diff.webp",
+      "resolvedNormal": "bottom/cortu_jeans_shorts/jean_shorts_norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:toigo_harem_pants",
+      "slot": "bottom",
+      "name": "Harem Pants",
+      "mhclo": "bottom/toigo_harem_pants/toigo_harem_pants.mhclo",
+      "obj": "bottom/toigo_harem_pants/pants_harem.obj",
+      "mhmat": "bottom/toigo_harem_pants/pants_harem.mhmat",
+      "textures": [
+        "bottom/toigo_harem_pants/HaremPants.webp"
+      ],
+      "resolvedDiffuse": "bottom/toigo_harem_pants/HaremPants.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:toigo_wool_pants",
+      "slot": "bottom",
+      "name": "Wool Pants",
+      "mhclo": "bottom/toigo_wool_pants/toigo_wool_pants.mhclo",
+      "obj": "bottom/toigo_wool_pants/pants_wool.obj",
+      "mhmat": "bottom/toigo_wool_pants/pants_wool.mhmat",
+      "textures": [
+        "bottom/toigo_wool_pants/Pants_wool.webp"
+      ],
+      "resolvedDiffuse": "bottom/toigo_wool_pants/Pants_wool.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:frankyaye_mini_skirt_01",
+      "slot": "bottom",
+      "name": "Mini Skirt 1",
+      "mhclo": "bottom/frankyaye_mini_skirt_01/frankyaye_mini_skirt_01.mhclo",
+      "obj": "bottom/frankyaye_mini_skirt_01/mini_skirt_01.obj",
+      "mhmat": "bottom/frankyaye_mini_skirt_01/mini_skirt_01.mhmat",
+      "textures": [
+        "bottom/frankyaye_mini_skirt_01/mini_skirt_01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "bottom/frankyaye_mini_skirt_01/mini_skirt_01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:frankyaye_mini_skirt_02",
+      "slot": "bottom",
+      "name": "Mini Skirt 2",
+      "mhclo": "bottom/frankyaye_mini_skirt_02/frankyaye_mini_skirt_02.mhclo",
+      "obj": "bottom/frankyaye_mini_skirt_02/mini_skirt_02.obj",
+      "mhmat": "bottom/frankyaye_mini_skirt_02/mini_skirt_02.mhmat",
+      "textures": [
+        "bottom/frankyaye_mini_skirt_02/mini_skirt_01_diffuse.webp"
+      ],
+      "resolvedDiffuse": "bottom/frankyaye_mini_skirt_02/mini_skirt_01_diffuse.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:toigo_long_full_skirt",
+      "slot": "bottom",
+      "name": "Long Full Skirt",
+      "mhclo": "bottom/toigo_long_full_skirt/toigo_long_full_skirt.mhclo",
+      "obj": "bottom/toigo_long_full_skirt/skirt_full_long.obj",
+      "mhmat": "bottom/toigo_long_full_skirt/skirt_full_long.mhmat",
+      "textures": [
+        "bottom/toigo_long_full_skirt/skirtFullLong.webp"
+      ],
+      "resolvedDiffuse": "bottom/toigo_long_full_skirt/skirtFullLong.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:toigo_skirt_with_lace_ruffle",
+      "slot": "bottom",
+      "name": "Skirt With Lace Ruffle",
+      "mhclo": "bottom/toigo_skirt_with_lace_ruffle/toigo_skirt_with_lace_ruffle.mhclo",
+      "obj": "bottom/toigo_skirt_with_lace_ruffle/skirt_full_lace_ruffle.obj",
+      "mhmat": "bottom/toigo_skirt_with_lace_ruffle/skirt_full_lace_ruffle.mhmat",
+      "textures": [
+        "bottom/toigo_skirt_with_lace_ruffle/LaceRuffleSkirt.webp"
+      ],
+      "resolvedDiffuse": "bottom/toigo_skirt_with_lace_ruffle/LaceRuffleSkirt.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:toigo_tiered_mini_skirt",
+      "slot": "bottom",
+      "name": "Tiered Mini Skirt",
+      "mhclo": "bottom/toigo_tiered_mini_skirt/toigo_tiered_mini_skirt.mhclo",
+      "obj": "bottom/toigo_tiered_mini_skirt/tier_skirt_mini.obj",
+      "mhmat": "bottom/toigo_tiered_mini_skirt/tier_skirt_mini.mhmat",
+      "textures": [
+        "bottom/toigo_tiered_mini_skirt/SkirtMini-blackLeather-NORM.webp",
+        "bottom/toigo_tiered_mini_skirt/SkirtMini-blackLeather.webp"
+      ],
+      "resolvedDiffuse": "bottom/toigo_tiered_mini_skirt/SkirtMini-blackLeather.webp",
+      "resolvedNormal": "bottom/toigo_tiered_mini_skirt/SkirtMini-blackLeather-NORM.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "bottom:toigo_tiered_skirt",
+      "slot": "bottom",
+      "name": "Tiered Skirt",
+      "mhclo": "bottom/toigo_tiered_skirt/toigo_tiered_skirt.mhclo",
+      "obj": "bottom/toigo_tiered_skirt/tier_skirt.obj",
+      "mhmat": "bottom/toigo_tiered_skirt/tier_skirt.mhmat",
+      "textures": [
+        "bottom/toigo_tiered_skirt/ShadesTex-PINK.webp"
+      ],
+      "resolvedDiffuse": "bottom/toigo_tiered_skirt/ShadesTex-PINK.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_female_double-breasted_suit",
+      "slot": "outfit",
+      "name": "Female Double Breasted Suit",
+      "mhclo": "outfit/toigo_female_double-breasted_suit/toigo_female_double-breasted_suit.mhclo",
+      "obj": "outfit/toigo_female_double-breasted_suit/fem_suit_double_breasted.obj",
+      "mhmat": "outfit/toigo_female_double-breasted_suit/fem_suit_double_breasted.mhmat",
+      "textures": [
+        "outfit/toigo_female_double-breasted_suit/DB-suit-Fem-norm.webp",
+        "outfit/toigo_female_double-breasted_suit/DB-suit-Fem.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_female_double-breasted_suit/DB-suit-Fem.webp",
+      "resolvedNormal": "outfit/toigo_female_double-breasted_suit/DB-suit-Fem-norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_female_suit",
+      "slot": "outfit",
+      "name": "Female Suit",
+      "mhclo": "outfit/toigo_female_suit/toigo_female_suit.mhclo",
+      "obj": "outfit/toigo_female_suit/fem_suit.obj",
+      "mhmat": "outfit/toigo_female_suit/fem_suit.mhmat",
+      "textures": [
+        "outfit/toigo_female_suit/MHSuitsFem-diff.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_female_suit/MHSuitsFem-diff.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_female_suit_2",
+      "slot": "outfit",
+      "name": "Female Suit 2",
+      "mhclo": "outfit/toigo_female_suit_2/toigo_female_suit_2.mhclo",
+      "obj": "outfit/toigo_female_suit_2/fem_suit2.obj",
+      "mhmat": "outfit/toigo_female_suit_2/fem_suit2.mhmat",
+      "textures": [
+        "outfit/toigo_female_suit_2/Fsuit2-norm.webp",
+        "outfit/toigo_female_suit_2/Fsuit2.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_female_suit_2/Fsuit2.webp",
+      "resolvedNormal": "outfit/toigo_female_suit_2/Fsuit2-norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_male_double-breasted_suit",
+      "slot": "outfit",
+      "name": "Male Double Breasted Suit",
+      "mhclo": "outfit/toigo_male_double-breasted_suit/toigo_male_double-breasted_suit.mhclo",
+      "obj": "outfit/toigo_male_double-breasted_suit/suit_double_breasted.obj",
+      "mhmat": "outfit/toigo_male_double-breasted_suit/suit_double_breasted.mhmat",
+      "textures": [
+        "outfit/toigo_male_double-breasted_suit/DB-suit-norm.webp",
+        "outfit/toigo_male_double-breasted_suit/DB-suit.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_male_double-breasted_suit/DB-suit.webp",
+      "resolvedNormal": "outfit/toigo_male_double-breasted_suit/DB-suit-norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_male_suit_3",
+      "slot": "outfit",
+      "name": "Male Suit 3",
+      "mhclo": "outfit/toigo_male_suit_3/toigo_male_suit_3.mhclo",
+      "obj": "outfit/toigo_male_suit_3/suit3.obj",
+      "mhmat": "outfit/toigo_male_suit_3/suit3.mhmat",
+      "textures": [
+        "outfit/toigo_male_suit_3/NewSuit3-norm.webp",
+        "outfit/toigo_male_suit_3/NewSuit3.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_male_suit_3/NewSuit3.webp",
+      "resolvedNormal": "outfit/toigo_male_suit_3/NewSuit3-norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_male_suit_tie_and_jacket",
+      "slot": "outfit",
+      "name": "Male Suit Tie And Jacket",
+      "mhclo": "outfit/toigo_male_suit_tie_and_jacket/toigo_male_suit_tie_and_jacket.mhclo",
+      "obj": "outfit/toigo_male_suit_tie_and_jacket/jacket_tie_pants.obj",
+      "mhmat": "outfit/toigo_male_suit_tie_and_jacket/jacket_tie_pants.mhmat",
+      "textures": [
+        "outfit/toigo_male_suit_tie_and_jacket/Suit-tie-Jacket-diff.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_male_suit_tie_and_jacket/Suit-tie-Jacket-diff.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_suit_with_dinner_jacket",
+      "slot": "outfit",
+      "name": "Suit With Dinner Jacket",
+      "mhclo": "outfit/toigo_suit_with_dinner_jacket/toigo_suit_with_dinner_jacket.mhclo",
+      "obj": "outfit/toigo_suit_with_dinner_jacket/suit_dinner_jacket.obj",
+      "mhmat": "outfit/toigo_suit_with_dinner_jacket/suit_dinner_jacket.mhmat",
+      "textures": [
+        "outfit/toigo_suit_with_dinner_jacket/SuitDinnerJacket-norm.webp",
+        "outfit/toigo_suit_with_dinner_jacket/SuitDinnerJacket.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_suit_with_dinner_jacket/SuitDinnerJacket.webp",
+      "resolvedNormal": "outfit/toigo_suit_with_dinner_jacket/SuitDinnerJacket-norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "outfit:toigo_suit_with_jacket_and_bowtie",
+      "slot": "outfit",
+      "name": "Suit With Jacket And Bowtie",
+      "mhclo": "outfit/toigo_suit_with_jacket_and_bowtie/toigo_suit_with_jacket_and_bowtie.mhclo",
+      "obj": "outfit/toigo_suit_with_jacket_and_bowtie/jacket_bowtie_pants.obj",
+      "mhmat": "outfit/toigo_suit_with_jacket_and_bowtie/jacket_bowtie_pants.mhmat",
+      "textures": [
+        "outfit/toigo_suit_with_jacket_and_bowtie/SuitBowtie-diff2.webp"
+      ],
+      "resolvedDiffuse": "outfit/toigo_suit_with_jacket_and_bowtie/SuitBowtie-diff2.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:blackdress",
+      "slot": "dress",
+      "name": "Black Dress",
+      "mhclo": "dress/blackdress/BlackDress.mhclo",
+      "obj": "dress/blackdress/BlackDress.obj",
+      "mhmat": "dress/blackdress/BlackDress.mhmat",
+      "textures": [
+        "dress/blackdress/BlackDress.webp"
+      ],
+      "resolvedDiffuse": "dress/blackdress/BlackDress.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:bodice_dress_with_lace_ruffle_skirt",
+      "slot": "dress",
+      "name": "Bodice Dress With Lace Ruffle Skirt",
+      "mhclo": "dress/bodice_dress_with_lace_ruffle_skirt/dress_bodice_ruffle_skirt.mhclo",
+      "obj": "dress/bodice_dress_with_lace_ruffle_skirt/dress_bodice_ruffle_skirt.obj",
+      "mhmat": "dress/bodice_dress_with_lace_ruffle_skirt/dress_bodice_ruffle_skirt.mhmat",
+      "textures": [
+        "dress/bodice_dress_with_lace_ruffle_skirt/SkirtLaceRuffle.webp"
+      ],
+      "resolvedDiffuse": "dress/bodice_dress_with_lace_ruffle_skirt/SkirtLaceRuffle.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:camisole_dress_with_full_skirt",
+      "slot": "dress",
+      "name": "Camisole Dress With Full Skirt",
+      "mhclo": "dress/camisole_dress_with_full_skirt/dress_camisole_full_skirt.mhclo",
+      "obj": "dress/camisole_dress_with_full_skirt/dress_camisole_full_skirt.obj",
+      "mhmat": "dress/camisole_dress_with_full_skirt/dress_camisole_full_skirt.mhmat",
+      "textures": [
+        "dress/camisole_dress_with_full_skirt/CamisoleDressUV.webp"
+      ],
+      "resolvedDiffuse": "dress/camisole_dress_with_full_skirt/CamisoleDressUV.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:cut_outs_dress",
+      "slot": "dress",
+      "name": "Cut Outs Dress",
+      "mhclo": "dress/cut_outs_dress/dress_cut_outs.mhclo",
+      "obj": "dress/cut_outs_dress/dress_cut_outs.obj",
+      "mhmat": "dress/cut_outs_dress/dress_cut_outs.mhmat",
+      "textures": [
+        "dress/cut_outs_dress/cutOutDress.webp"
+      ],
+      "resolvedDiffuse": "dress/cut_outs_dress/cutOutDress.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:dress_with_tiered_skirt",
+      "slot": "dress",
+      "name": "Dress With Tiered Skirt",
+      "mhclo": "dress/dress_with_tiered_skirt/dresstierskirt.mhclo",
+      "obj": "dress/dress_with_tiered_skirt/dresstierskirt.obj",
+      "mhmat": "dress/dress_with_tiered_skirt/dresstierskirt.mhmat",
+      "textures": [
+        "dress/dress_with_tiered_skirt/DressTierSkirt.webp"
+      ],
+      "resolvedDiffuse": "dress/dress_with_tiered_skirt/DressTierSkirt.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:flapper_dress_1",
+      "slot": "dress",
+      "name": "Flapper Dress",
+      "mhclo": "dress/flapper_dress_1/flapper_dress_1.mhclo",
+      "obj": "dress/flapper_dress_1/flapper_dress_1.obj",
+      "mhmat": "dress/flapper_dress_1/green.mhmat",
+      "textures": [
+        "dress/flapper_dress_1/flapper_dress_green.webp"
+      ],
+      "resolvedDiffuse": "dress/flapper_dress_1/flapper_dress_green.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:halter_dress_with_fluted_skirt",
+      "slot": "dress",
+      "name": "Halter Dress With Fluted Skirt",
+      "mhclo": "dress/halter_dress_with_fluted_skirt/dress_long_fluted_skirt.mhclo",
+      "obj": "dress/halter_dress_with_fluted_skirt/dress_long_fluted_skirt.obj",
+      "mhmat": "dress/halter_dress_with_fluted_skirt/dress_long_fluted_skirt.mhmat",
+      "textures": [
+        "dress/halter_dress_with_fluted_skirt/DressCloth2UV.webp"
+      ],
+      "resolvedDiffuse": "dress/halter_dress_with_fluted_skirt/DressCloth2UV.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:keyhole_neck_dress",
+      "slot": "dress",
+      "name": "Keyhole Neck Dress",
+      "mhclo": "dress/keyhole_neck_dress/dress_keyhole_neck.mhclo",
+      "obj": "dress/keyhole_neck_dress/dress_keyhole_neck.obj",
+      "mhmat": "dress/keyhole_neck_dress/dress_keyhole_neck.mhmat",
+      "textures": [
+        "dress/keyhole_neck_dress/ZebraD.webp"
+      ],
+      "resolvedDiffuse": "dress/keyhole_neck_dress/ZebraD.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:kneelength_halter_dress",
+      "slot": "dress",
+      "name": "Knee-Length Halter Dress",
+      "mhclo": "dress/kneelength_halter_dress/dress_knee_halter.mhclo",
+      "obj": "dress/kneelength_halter_dress/dress_knee_halter.obj",
+      "mhmat": "dress/kneelength_halter_dress/dress_knee_halter.mhmat",
+      "textures": [
+        "dress/kneelength_halter_dress/DressCloth3UV.webp"
+      ],
+      "resolvedDiffuse": "dress/kneelength_halter_dress/DressCloth3UV.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:midi_halter_dress",
+      "slot": "dress",
+      "name": "Midi Halter Dress",
+      "mhclo": "dress/midi_halter_dress/dress_midi_halter.mhclo",
+      "obj": "dress/midi_halter_dress/dress_midi_halter.obj",
+      "mhmat": "dress/midi_halter_dress/dress_midi_halter.mhmat",
+      "textures": [
+        "dress/midi_halter_dress/DressClothUV.webp"
+      ],
+      "resolvedDiffuse": "dress/midi_halter_dress/DressClothUV.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:sequind_bodikon_dress",
+      "slot": "dress",
+      "name": "Sequined Bodycon Dress",
+      "mhclo": "dress/sequind_bodikon_dress/sequend_bodikon.mhclo",
+      "obj": "dress/sequind_bodikon_dress/sequend_bodikon.obj",
+      "mhmat": "dress/sequind_bodikon_dress/sequend_bodikon.mhmat",
+      "textures": [
+        "dress/sequind_bodikon_dress/sequend_bodikon_mask.webp",
+        "dress/sequind_bodikon_dress/sequend_bodikon_norm.webp"
+      ],
+      "resolvedDiffuse": "dress/sequind_bodikon_dress/sequend_bodikon_mask.webp",
+      "resolvedNormal": "dress/sequind_bodikon_dress/sequend_bodikon_norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:shift_dress",
+      "slot": "dress",
+      "name": "Shift Dress",
+      "mhclo": "dress/shift_dress/dress_shift.mhclo",
+      "obj": "dress/shift_dress/dress_shift.obj",
+      "mhmat": "dress/shift_dress/dress_shift.mhmat",
+      "textures": [
+        "dress/shift_dress/ShiftDress.webp"
+      ],
+      "resolvedDiffuse": "dress/shift_dress/ShiftDress.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "dress:strapless_ruffle_top_dress",
+      "slot": "dress",
+      "name": "Strapless Ruffle Top Dress",
+      "mhclo": "dress/strapless_ruffle_top_dress/dress_strapless_ruffle_top.mhclo",
+      "obj": "dress/strapless_ruffle_top_dress/dress_strapless_ruffle_top.obj",
+      "mhmat": "dress/strapless_ruffle_top_dress/dress_strapless_ruffle_top.mhmat",
+      "textures": [
+        "dress/strapless_ruffle_top_dress/SkirtRuffleTop.webp"
+      ],
+      "resolvedDiffuse": "dress/strapless_ruffle_top_dress/SkirtRuffleTop.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:cortu_shaggy_green_hair",
+      "slot": "hair",
+      "name": "Shaggy Green Hair",
+      "mhclo": "hair/cortu_shaggy_green_hair/cortu_shaggy_green_hair.mhclo",
+      "obj": "hair/cortu_shaggy_green_hair/shaggy_green.obj",
+      "mhmat": "hair/cortu_shaggy_green_hair/shaggy_green.mhmat",
+      "textures": [
+        "hair/cortu_shaggy_green_hair/shaggy_green_diff.webp",
+        "hair/cortu_shaggy_green_hair/shaggy_green_norm.webp"
+      ],
+      "resolvedDiffuse": "hair/cortu_shaggy_green_hair/shaggy_green_diff.webp",
+      "resolvedNormal": "hair/cortu_shaggy_green_hair/shaggy_green_norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:cortu_short_messy_hair",
+      "slot": "hair",
+      "name": "Short Messy Hair",
+      "mhclo": "hair/cortu_short_messy_hair/cortu_short_messy_hair.mhclo",
+      "obj": "hair/cortu_short_messy_hair/short_messy.obj",
+      "mhmat": "hair/cortu_short_messy_hair/short_messy.mhmat",
+      "textures": [
+        "hair/cortu_short_messy_hair/short_messy_diff.webp",
+        "hair/cortu_short_messy_hair/short_messy_objnorm.webp"
+      ],
+      "resolvedDiffuse": "hair/cortu_short_messy_hair/short_messy_diff.webp",
+      "resolvedNormal": "hair/cortu_short_messy_hair/short_messy_objnorm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:cortu_straight_bangs",
+      "slot": "hair",
+      "name": "Straight Bangs",
+      "mhclo": "hair/cortu_straight_bangs/cortu_straight_bangs.mhclo",
+      "obj": "hair/cortu_straight_bangs/straight_bangs.obj",
+      "mhmat": "hair/cortu_straight_bangs/straight_bangs.mhmat",
+      "textures": [
+        "hair/cortu_straight_bangs/straight_bangs_diff.webp",
+        "hair/cortu_straight_bangs/straight_bangs_objnorm.webp"
+      ],
+      "resolvedDiffuse": "hair/cortu_straight_bangs/straight_bangs_diff.webp",
+      "resolvedNormal": "hair/cortu_straight_bangs/straight_bangs_objnorm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:cortu_strawberry_cloud_hair",
+      "slot": "hair",
+      "name": "Strawberry Cloud Hair",
+      "mhclo": "hair/cortu_strawberry_cloud_hair/cortu_strawberry_cloud_hair.mhclo",
+      "obj": "hair/cortu_strawberry_cloud_hair/strawberry_cloud.obj",
+      "mhmat": "hair/cortu_strawberry_cloud_hair/strawberry_cloud.mhmat",
+      "textures": [
+        "hair/cortu_strawberry_cloud_hair/strawberry_cloud_diff.webp",
+        "hair/cortu_strawberry_cloud_hair/strawberry_cloud_norm.webp"
+      ],
+      "resolvedDiffuse": "hair/cortu_strawberry_cloud_hair/strawberry_cloud_diff.webp",
+      "resolvedNormal": "hair/cortu_strawberry_cloud_hair/strawberry_cloud_norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:culturalibre_hair_01",
+      "slot": "hair",
+      "name": "Hair 1",
+      "mhclo": "hair/culturalibre_hair_01/culturalibre_hair_01.mhclo",
+      "obj": "hair/culturalibre_hair_01/fhair01.obj",
+      "mhmat": "hair/culturalibre_hair_01/fhair01.mhmat",
+      "textures": [
+        "hair/culturalibre_hair_01/diffuse_black.webp",
+        "hair/culturalibre_hair_01/normals.webp"
+      ],
+      "resolvedDiffuse": "hair/culturalibre_hair_01/diffuse_black.webp",
+      "resolvedNormal": "hair/culturalibre_hair_01/normals.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:culturalibre_hair_02",
+      "slot": "hair",
+      "name": "Hair 2",
+      "mhclo": "hair/culturalibre_hair_02/culturalibre_hair_02.mhclo",
+      "obj": "hair/culturalibre_hair_02/mhair02.obj",
+      "mhmat": "hair/culturalibre_hair_02/male02_black.mhmat",
+      "textures": [
+        "hair/culturalibre_hair_02/male02_diffuse_black.webp"
+      ],
+      "resolvedDiffuse": "hair/culturalibre_hair_02/male02_diffuse_black.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:culturalibre_hair_05",
+      "slot": "hair",
+      "name": "Hair 5",
+      "mhclo": "hair/culturalibre_hair_05/culturalibre_hair_05.mhclo",
+      "obj": "hair/culturalibre_hair_05/hair_05.obj",
+      "mhmat": "hair/culturalibre_hair_05/hair_05.mhmat",
+      "textures": [
+        "hair/culturalibre_hair_05/hair_05.webp"
+      ],
+      "resolvedDiffuse": "hair/culturalibre_hair_05/hair_05.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:culturalibre_hair_06",
+      "slot": "hair",
+      "name": "Hair 6",
+      "mhclo": "hair/culturalibre_hair_06/culturalibre_hair_06.mhclo",
+      "obj": "hair/culturalibre_hair_06/hair_06.obj",
+      "mhmat": "hair/culturalibre_hair_06/hair_06.mhmat",
+      "textures": [
+        "hair/culturalibre_hair_06/pink.webp"
+      ],
+      "resolvedDiffuse": "hair/culturalibre_hair_06/pink.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:elvs_double_mh_braid",
+      "slot": "hair",
+      "name": "Double MH Braid",
+      "mhclo": "hair/elvs_double_mh_braid/elvs_double_mh_braid.mhclo",
+      "obj": "hair/elvs_double_mh_braid/double_mhbraid.obj",
+      "mhmat": "hair/elvs_double_mh_braid/double_mhbraid.mhmat",
+      "textures": [
+        "hair/elvs_double_mh_braid/braid01_diffuse_black.webp"
+      ],
+      "resolvedDiffuse": "hair/elvs_double_mh_braid/braid01_diffuse_black.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:elvs_french_braid_variation",
+      "slot": "hair",
+      "name": "French Braid Variation",
+      "mhclo": "hair/elvs_french_braid_variation/elvs_french_braid_variation.mhclo",
+      "obj": "hair/elvs_french_braid_variation/frenchbraid1mh01.obj",
+      "mhmat": "hair/elvs_french_braid_variation/frenchbraid1mh01.mhmat",
+      "textures": [
+        "hair/elvs_french_braid_variation/braid01_diffuse_mahogany.webp"
+      ],
+      "resolvedDiffuse": "hair/elvs_french_braid_variation/braid01_diffuse_mahogany.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:elvs_reverse_french_braid_bun",
+      "slot": "hair",
+      "name": "Reverse French Braid Bun",
+      "mhclo": "hair/elvs_reverse_french_braid_bun/elvs_reverse_french_braid_bun.mhclo",
+      "obj": "hair/elvs_reverse_french_braid_bun/rev_fr_braidbun1.obj",
+      "mhmat": "hair/elvs_reverse_french_braid_bun/rev_fr_braidbun1.mhmat",
+      "textures": [
+        "hair/elvs_reverse_french_braid_bun/braid01_diffuse_grapewash.webp"
+      ],
+      "resolvedDiffuse": "hair/elvs_reverse_french_braid_bun/braid01_diffuse_grapewash.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:elvs_unkempt_french_braid",
+      "slot": "hair",
+      "name": "Unkempt French Braid",
+      "mhclo": "hair/elvs_unkempt_french_braid/elvs_unkempt_french_braid.mhclo",
+      "obj": "hair/elvs_unkempt_french_braid/unkempt_mhbraidfr.obj",
+      "mhmat": "hair/elvs_unkempt_french_braid/unkempt_mhbraidfr.mhmat",
+      "textures": [
+        "hair/elvs_unkempt_french_braid/braid01_diffuse_brightginger.webp"
+      ],
+      "resolvedDiffuse": "hair/elvs_unkempt_french_braid/braid01_diffuse_brightginger.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:faydaen_hair_1",
+      "slot": "hair",
+      "name": "Hair 1",
+      "mhclo": "hair/faydaen_hair_1/faydaen_hair_1.mhclo",
+      "obj": "hair/faydaen_hair_1/hair1.obj",
+      "mhmat": "hair/faydaen_hair_1/hair1.mhmat",
+      "textures": [
+        "hair/faydaen_hair_1/hair.webp"
+      ],
+      "resolvedDiffuse": "hair/faydaen_hair_1/hair.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:learning_anime_hair",
+      "slot": "hair",
+      "name": "Anime Hair",
+      "mhclo": "hair/learning_anime_hair/learning_anime_hair.mhclo",
+      "obj": "hair/learning_anime_hair/animehair.obj",
+      "mhmat": "hair/learning_anime_hair/animehair.mhmat",
+      "textures": [
+        "hair/learning_anime_hair/pink.webp"
+      ],
+      "resolvedDiffuse": "hair/learning_anime_hair/pink.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:littleright_bobcut_hair",
+      "slot": "hair",
+      "name": "Bobcut Hair",
+      "mhclo": "hair/littleright_bobcut_hair/littleright_bobcut_hair.mhclo",
+      "obj": "hair/littleright_bobcut_hair/littleright_hair_bobcut.obj",
+      "mhmat": "hair/littleright_bobcut_hair/littleright_hair_bobcut.mhmat",
+      "textures": [
+        "hair/littleright_bobcut_hair/hairtex.webp"
+      ],
+      "resolvedDiffuse": "hair/littleright_bobcut_hair/hairtex.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:o4saken_long01",
+      "slot": "hair",
+      "name": "Long Layered",
+      "mhclo": "hair/o4saken_long01/o4saken_long01.mhclo",
+      "obj": "hair/o4saken_long01/o4saken_long01.obj",
+      "mhmat": "hair/o4saken_long01/o4saken_long01.mhmat",
+      "textures": [
+        "hair/o4saken_long01/o4saken_long01.webp",
+        "hair/o4saken_long01/o4saken_long01_nrm.webp"
+      ],
+      "resolvedDiffuse": "hair/o4saken_long01/o4saken_long01.webp",
+      "resolvedNormal": "hair/o4saken_long01/o4saken_long01_nrm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:rehmanpolanski_hair_bun_brown",
+      "slot": "hair",
+      "name": "Hair Bun Brown",
+      "mhclo": "hair/rehmanpolanski_hair_bun_brown/rehmanpolanski_hair_bun_brown.mhclo",
+      "obj": "hair/rehmanpolanski_hair_bun_brown/hair_bun_brown.obj",
+      "mhmat": "hair/rehmanpolanski_hair_bun_brown/hair_bun_brown.mhmat",
+      "textures": [
+        "hair/rehmanpolanski_hair_bun_brown/Hair_bun_brown.webp"
+      ],
+      "resolvedDiffuse": "hair/rehmanpolanski_hair_bun_brown/Hair_bun_brown.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:sonntag78_blond_with_headband",
+      "slot": "hair",
+      "name": "Blond With Headband",
+      "mhclo": "hair/sonntag78_blond_with_headband/sonntag78_blond_with_headband.mhclo",
+      "obj": "hair/sonntag78_blond_with_headband/blondwithheadband.obj",
+      "mhmat": "hair/sonntag78_blond_with_headband/blondwithheadband.mhmat",
+      "textures": [
+        "hair/sonntag78_blond_with_headband/untitledv3.webp"
+      ],
+      "resolvedDiffuse": "hair/sonntag78_blond_with_headband/untitledv3.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:sonntag78_junglebook_hair",
+      "slot": "hair",
+      "name": "Junglebook Hair",
+      "mhclo": "hair/sonntag78_junglebook_hair/sonntag78_junglebook_hair.mhclo",
+      "obj": "hair/sonntag78_junglebook_hair/junglebookhair.obj",
+      "mhmat": "hair/sonntag78_junglebook_hair/junglebookhair.mhmat",
+      "textures": [
+        "hair/sonntag78_junglebook_hair/Hairblackseamless2png.webp"
+      ],
+      "resolvedDiffuse": "hair/sonntag78_junglebook_hair/Hairblackseamless2png.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:toigo_blunt_bob",
+      "slot": "hair",
+      "name": "Blunt Bob",
+      "mhclo": "hair/toigo_blunt_bob/toigo_blunt_bob.mhclo",
+      "obj": "hair/toigo_blunt_bob/bob_blunt.obj",
+      "mhmat": "hair/toigo_blunt_bob/bob_blunt.mhmat",
+      "textures": [
+        "hair/toigo_blunt_bob/BakedHairNORMAL.webp",
+        "hair/toigo_blunt_bob/StrawberryBlondHair.webp"
+      ],
+      "resolvedDiffuse": "hair/toigo_blunt_bob/StrawberryBlondHair.webp",
+      "resolvedNormal": "hair/toigo_blunt_bob/BakedHairNORMAL.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:toigo_blunt_bob_with_bangs",
+      "slot": "hair",
+      "name": "Blunt Bob With Bangs",
+      "mhclo": "hair/toigo_blunt_bob_with_bangs/toigo_blunt_bob_with_bangs.mhclo",
+      "obj": "hair/toigo_blunt_bob_with_bangs/bob_blunt_bangs.obj",
+      "mhmat": "hair/toigo_blunt_bob_with_bangs/bob_blunt_bangs.mhmat",
+      "textures": [
+        "hair/toigo_blunt_bob_with_bangs/AuburnHair.webp",
+        "hair/toigo_blunt_bob_with_bangs/BakedHairNORMAL.webp"
+      ],
+      "resolvedDiffuse": "hair/toigo_blunt_bob_with_bangs/AuburnHair.webp",
+      "resolvedNormal": "hair/toigo_blunt_bob_with_bangs/BakedHairNORMAL.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:toigo_curled_under_bob",
+      "slot": "hair",
+      "name": "Curled Under Bob",
+      "mhclo": "hair/toigo_curled_under_bob/toigo_curled_under_bob.mhclo",
+      "obj": "hair/toigo_curled_under_bob/bob_curled_under.obj",
+      "mhmat": "hair/toigo_curled_under_bob/bob_curled_under.mhmat",
+      "textures": [
+        "hair/toigo_curled_under_bob/BakedHairNORMAL.webp",
+        "hair/toigo_curled_under_bob/GingerHair.webp"
+      ],
+      "resolvedDiffuse": "hair/toigo_curled_under_bob/GingerHair.webp",
+      "resolvedNormal": "hair/toigo_curled_under_bob/BakedHairNORMAL.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:toigo_curled_under_bob_with_bangs",
+      "slot": "hair",
+      "name": "Curled Under Bob With Bangs",
+      "mhclo": "hair/toigo_curled_under_bob_with_bangs/toigo_curled_under_bob_with_bangs.mhclo",
+      "obj": "hair/toigo_curled_under_bob_with_bangs/bob_curled_under_bangs.obj",
+      "mhmat": "hair/toigo_curled_under_bob_with_bangs/bob_curled_under_bangs.mhmat",
+      "textures": [
+        "hair/toigo_curled_under_bob_with_bangs/BakedHairNORMAL.webp",
+        "hair/toigo_curled_under_bob_with_bangs/BlondHair.webp"
+      ],
+      "resolvedDiffuse": "hair/toigo_curled_under_bob_with_bangs/BlondHair.webp",
+      "resolvedNormal": "hair/toigo_curled_under_bob_with_bangs/BakedHairNORMAL.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:toigo_inverted_bob",
+      "slot": "hair",
+      "name": "Inverted Bob",
+      "mhclo": "hair/toigo_inverted_bob/toigo_inverted_bob.mhclo",
+      "obj": "hair/toigo_inverted_bob/bob_inverted.obj",
+      "mhmat": "hair/toigo_inverted_bob/bob_inverted.mhmat",
+      "textures": [
+        "hair/toigo_inverted_bob/BakedHairNORMAL.webp",
+        "hair/toigo_inverted_bob/GoldenBlondHair.webp"
+      ],
+      "resolvedDiffuse": "hair/toigo_inverted_bob/GoldenBlondHair.webp",
+      "resolvedNormal": "hair/toigo_inverted_bob/BakedHairNORMAL.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hair:toigo_inverted_bob_with_bangs",
+      "slot": "hair",
+      "name": "Inverted Bob With Bangs",
+      "mhclo": "hair/toigo_inverted_bob_with_bangs/toigo_inverted_bob_with_bangs.mhclo",
+      "obj": "hair/toigo_inverted_bob_with_bangs/bob_inverted_bangs.obj",
+      "mhmat": "hair/toigo_inverted_bob_with_bangs/bob_inverted_bangs.mhmat",
+      "textures": [
+        "hair/toigo_inverted_bob_with_bangs/BakedHairNORMAL.webp",
+        "hair/toigo_inverted_bob_with_bangs/BlackHair.webp"
+      ],
+      "resolvedDiffuse": "hair/toigo_inverted_bob_with_bangs/BlackHair.webp",
+      "resolvedNormal": "hair/toigo_inverted_bob_with_bangs/BakedHairNORMAL.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:cortu_floppy_overknee_shoes",
+      "slot": "shoes",
+      "name": "Floppy Overknee Shoes",
+      "mhclo": "shoes/cortu_floppy_overknee_shoes/cortu_floppy_overknee_shoes.mhclo",
+      "obj": "shoes/cortu_floppy_overknee_shoes/floppy_overknee_shoe.obj",
+      "mhmat": "shoes/cortu_floppy_overknee_shoes/floppy_overknee_shoe.mhmat",
+      "textures": [
+        "shoes/cortu_floppy_overknee_shoes/floppy_overknee_shoe_diff.webp",
+        "shoes/cortu_floppy_overknee_shoes/floppy_overknee_shoe_norm.webp"
+      ],
+      "resolvedDiffuse": "shoes/cortu_floppy_overknee_shoes/floppy_overknee_shoe_diff.webp",
+      "resolvedNormal": "shoes/cortu_floppy_overknee_shoes/floppy_overknee_shoe_norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:cortu_t-bar",
+      "slot": "shoes",
+      "name": "T-Bar",
+      "mhclo": "shoes/cortu_t-bar/cortu_t-bar.mhclo",
+      "obj": "shoes/cortu_t-bar/tbar.obj",
+      "mhmat": "shoes/cortu_t-bar/tbar.mhmat",
+      "textures": [
+        "shoes/cortu_t-bar/tbar_diff.webp",
+        "shoes/cortu_t-bar/tbar_norm.webp"
+      ],
+      "resolvedDiffuse": "shoes/cortu_t-bar/tbar_diff.webp",
+      "resolvedNormal": "shoes/cortu_t-bar/tbar_norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_hero_boots_1",
+      "slot": "shoes",
+      "name": "Hero Boots 1",
+      "mhclo": "shoes/culturalibre_hero_boots_1/culturalibre_hero_boots_1.mhclo",
+      "obj": "shoes/culturalibre_hero_boots_1/hero_boots_1.obj",
+      "mhmat": "shoes/culturalibre_hero_boots_1/hero_boots_1.mhmat",
+      "textures": [
+        "shoes/culturalibre_hero_boots_1/hero_boots_1.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_hero_boots_1/hero_boots_1.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_hero_boots_2",
+      "slot": "shoes",
+      "name": "Hero Boots 2",
+      "mhclo": "shoes/culturalibre_hero_boots_2/culturalibre_hero_boots_2.mhclo",
+      "obj": "shoes/culturalibre_hero_boots_2/hero_boots_2.obj",
+      "mhmat": "shoes/culturalibre_hero_boots_2/hero_boots_2.mhmat",
+      "textures": [
+        "shoes/culturalibre_hero_boots_2/blue.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_hero_boots_2/blue.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_hero_boots_3",
+      "slot": "shoes",
+      "name": "Hero Boots 3",
+      "mhclo": "shoes/culturalibre_hero_boots_3/culturalibre_hero_boots_3.mhclo",
+      "obj": "shoes/culturalibre_hero_boots_3/hero_boots_3.obj",
+      "mhmat": "shoes/culturalibre_hero_boots_3/hero_boots_3.mhmat",
+      "textures": [
+        "shoes/culturalibre_hero_boots_3/green.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_hero_boots_3/green.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_hero_boots_4",
+      "slot": "shoes",
+      "name": "Hero Boots 4",
+      "mhclo": "shoes/culturalibre_hero_boots_4/culturalibre_hero_boots_4.mhclo",
+      "obj": "shoes/culturalibre_hero_boots_4/hero_boots_4.obj",
+      "mhmat": "shoes/culturalibre_hero_boots_4/hero_boots_4.mhmat",
+      "textures": [
+        "shoes/culturalibre_hero_boots_4/blue.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_hero_boots_4/blue.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_hero_boots_5",
+      "slot": "shoes",
+      "name": "Hero Boots 5",
+      "mhclo": "shoes/culturalibre_hero_boots_5/culturalibre_hero_boots_5.mhclo",
+      "obj": "shoes/culturalibre_hero_boots_5/hero_boots_5.obj",
+      "mhmat": "shoes/culturalibre_hero_boots_5/hero_boots_5.mhmat",
+      "textures": [
+        "shoes/culturalibre_hero_boots_5/red.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_hero_boots_5/red.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_heroine_boots_1",
+      "slot": "shoes",
+      "name": "Heroine Boots 1",
+      "mhclo": "shoes/culturalibre_heroine_boots_1/culturalibre_heroine_boots_1.mhclo",
+      "obj": "shoes/culturalibre_heroine_boots_1/heroine_boots_1.obj",
+      "mhmat": "shoes/culturalibre_heroine_boots_1/heroine_boots_1.mhmat",
+      "textures": [
+        "shoes/culturalibre_heroine_boots_1/black.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_heroine_boots_1/black.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_heroine_boots_2",
+      "slot": "shoes",
+      "name": "Heroine Boots 2",
+      "mhclo": "shoes/culturalibre_heroine_boots_2/culturalibre_heroine_boots_2.mhclo",
+      "obj": "shoes/culturalibre_heroine_boots_2/heroine_boots_2.obj",
+      "mhmat": "shoes/culturalibre_heroine_boots_2/heroine_boots_2.mhmat",
+      "textures": [
+        "shoes/culturalibre_heroine_boots_2/green.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_heroine_boots_2/green.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_heroine_boots_3",
+      "slot": "shoes",
+      "name": "Heroine Boots 3",
+      "mhclo": "shoes/culturalibre_heroine_boots_3/culturalibre_heroine_boots_3.mhclo",
+      "obj": "shoes/culturalibre_heroine_boots_3/heroine_boots_3.obj",
+      "mhmat": "shoes/culturalibre_heroine_boots_3/heroine_boots_3.mhmat",
+      "textures": [
+        "shoes/culturalibre_heroine_boots_3/purple.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_heroine_boots_3/purple.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_heroine_boots_4",
+      "slot": "shoes",
+      "name": "Heroine Boots 4",
+      "mhclo": "shoes/culturalibre_heroine_boots_4/culturalibre_heroine_boots_4.mhclo",
+      "obj": "shoes/culturalibre_heroine_boots_4/heroine_boots_4.obj",
+      "mhmat": "shoes/culturalibre_heroine_boots_4/heroine_boots_4.mhmat",
+      "textures": [],
+      "resolvedDiffuse": null,
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:culturalibre_male_boots",
+      "slot": "shoes",
+      "name": "Male Boots",
+      "mhclo": "shoes/culturalibre_male_boots/culturalibre_male_boots.mhclo",
+      "obj": "shoes/culturalibre_male_boots/male_boots.obj",
+      "mhmat": "shoes/culturalibre_male_boots/male_boots.mhmat",
+      "textures": [
+        "shoes/culturalibre_male_boots/boot.webp"
+      ],
+      "resolvedDiffuse": "shoes/culturalibre_male_boots/boot.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:grinsegold_female_pirate_boots",
+      "slot": "shoes",
+      "name": "Female Pirate Boots",
+      "mhclo": "shoes/grinsegold_female_pirate_boots/grinsegold_female_pirate_boots.mhclo",
+      "obj": "shoes/grinsegold_female_pirate_boots/leatherboots_2cm.obj",
+      "mhmat": "shoes/grinsegold_female_pirate_boots/leatherboots_2cm.mhmat",
+      "textures": [
+        "shoes/grinsegold_female_pirate_boots/BootsDiff.webp"
+      ],
+      "resolvedDiffuse": "shoes/grinsegold_female_pirate_boots/BootsDiff.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:scailman_gogo_platform_boots",
+      "slot": "shoes",
+      "name": "Gogo Platform Boots",
+      "mhclo": "shoes/scailman_gogo_platform_boots/scailman_gogo_platform_boots.mhclo",
+      "obj": "shoes/scailman_gogo_platform_boots/gogo_boots.obj",
+      "mhmat": "shoes/scailman_gogo_platform_boots/gogo_boots.mhmat",
+      "textures": [
+        "shoes/scailman_gogo_platform_boots/gogo_boots.webp"
+      ],
+      "resolvedDiffuse": "shoes/scailman_gogo_platform_boots/gogo_boots.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:scailman_semitransparent_water_boots",
+      "slot": "shoes",
+      "name": "Semitransparent Water Boots",
+      "mhclo": "shoes/scailman_semitransparent_water_boots/scailman_semitransparent_water_boots.mhclo",
+      "obj": "shoes/scailman_semitransparent_water_boots/botas_102.obj",
+      "mhmat": "shoes/scailman_semitransparent_water_boots/botas_102.mhmat",
+      "textures": [
+        "shoes/scailman_semitransparent_water_boots/Botas_102.webp"
+      ],
+      "resolvedDiffuse": "shoes/scailman_semitransparent_water_boots/Botas_102.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_ankle_boots_female",
+      "slot": "shoes",
+      "name": "Ankle Boots Female",
+      "mhclo": "shoes/toigo_ankle_boots_female/toigo_ankle_boots_female.mhclo",
+      "obj": "shoes/toigo_ankle_boots_female/boots_ankle.obj",
+      "mhmat": "shoes/toigo_ankle_boots_female/boots_ankle.mhmat",
+      "textures": [
+        "shoes/toigo_ankle_boots_female/BootsAnkle-norm.webp",
+        "shoes/toigo_ankle_boots_female/BootsAnkle.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_ankle_boots_female/BootsAnkle.webp",
+      "resolvedNormal": "shoes/toigo_ankle_boots_female/BootsAnkle-norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_ankle_boots_male",
+      "slot": "shoes",
+      "name": "Ankle Boots Male",
+      "mhclo": "shoes/toigo_ankle_boots_male/toigo_ankle_boots_male.mhclo",
+      "obj": "shoes/toigo_ankle_boots_male/boots_ankle_male.obj",
+      "mhmat": "shoes/toigo_ankle_boots_male/boots_ankle_male.mhmat",
+      "textures": [
+        "shoes/toigo_ankle_boots_male/BootsAnkle-norm.webp",
+        "shoes/toigo_ankle_boots_male/BootsAnkleM.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_ankle_boots_male/BootsAnkleM.webp",
+      "resolvedNormal": "shoes/toigo_ankle_boots_male/BootsAnkle-norm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_ballet_flats",
+      "slot": "shoes",
+      "name": "Ballet Flats",
+      "mhclo": "shoes/toigo_ballet_flats/toigo_ballet_flats.mhclo",
+      "obj": "shoes/toigo_ballet_flats/flats_ballet.obj",
+      "mhmat": "shoes/toigo_ballet_flats/flats_ballet.mhmat",
+      "textures": [
+        "shoes/toigo_ballet_flats/BalletFlats.webp",
+        "shoes/toigo_ballet_flats/BalletFlatsPlainNorm.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_ballet_flats/BalletFlats.webp",
+      "resolvedNormal": "shoes/toigo_ballet_flats/BalletFlatsPlainNorm.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_ballet_flats_with_bows",
+      "slot": "shoes",
+      "name": "Ballet Flats With Bows",
+      "mhclo": "shoes/toigo_ballet_flats_with_bows/toigo_ballet_flats_with_bows.mhclo",
+      "obj": "shoes/toigo_ballet_flats_with_bows/flats_ballet_bow.obj",
+      "mhmat": "shoes/toigo_ballet_flats_with_bows/flats_ballet_bow.mhmat",
+      "textures": [
+        "shoes/toigo_ballet_flats_with_bows/BalletFlatsBowNORM.webp",
+        "shoes/toigo_ballet_flats_with_bows/BalletFlatsBowUV.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_ballet_flats_with_bows/BalletFlatsBowUV.webp",
+      "resolvedNormal": "shoes/toigo_ballet_flats_with_bows/BalletFlatsBowNORM.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_ballet_flats_with_flowers",
+      "slot": "shoes",
+      "name": "Ballet Flats With Flowers",
+      "mhclo": "shoes/toigo_ballet_flats_with_flowers/toigo_ballet_flats_with_flowers.mhclo",
+      "obj": "shoes/toigo_ballet_flats_with_flowers/flats_ballet_flower.obj",
+      "mhmat": "shoes/toigo_ballet_flats_with_flowers/flats_ballet_flower.mhmat",
+      "textures": [
+        "shoes/toigo_ballet_flats_with_flowers/BalletFlatsFlowerNORM.webp",
+        "shoes/toigo_ballet_flats_with_flowers/BalletFlatsFlowerUV.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_ballet_flats_with_flowers/BalletFlatsFlowerUV.webp",
+      "resolvedNormal": "shoes/toigo_ballet_flats_with_flowers/BalletFlatsFlowerNORM.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_flats",
+      "slot": "shoes",
+      "name": "Flats",
+      "mhclo": "shoes/toigo_flats/toigo_flats.mhclo",
+      "obj": "shoes/toigo_flats/flats.obj",
+      "mhmat": "shoes/toigo_flats/flats.mhmat",
+      "textures": [
+        "shoes/toigo_flats/Shoe.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_flats/Shoe.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_mj_cloth_shoes",
+      "slot": "shoes",
+      "name": "MJ Cloth Shoes",
+      "mhclo": "shoes/toigo_mj_cloth_shoes/toigo_mj_cloth_shoes.mhclo",
+      "obj": "shoes/toigo_mj_cloth_shoes/mj_shoes.obj",
+      "mhmat": "shoes/toigo_mj_cloth_shoes/mj_shoes.mhmat",
+      "textures": [
+        "shoes/toigo_mj_cloth_shoes/MJ-shoes3-NORM.webp",
+        "shoes/toigo_mj_cloth_shoes/MJ-shoes3.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_mj_cloth_shoes/MJ-shoes3.webp",
+      "resolvedNormal": "shoes/toigo_mj_cloth_shoes/MJ-shoes3-NORM.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "shoes:toigo_stiletto_booties",
+      "slot": "shoes",
+      "name": "Stiletto Booties",
+      "mhclo": "shoes/toigo_stiletto_booties/toigo_stiletto_booties.mhclo",
+      "obj": "shoes/toigo_stiletto_booties/booties_stiletto.obj",
+      "mhmat": "shoes/toigo_stiletto_booties/booties_stiletto.mhmat",
+      "textures": [
+        "shoes/toigo_stiletto_booties/bootiesNORM.webp",
+        "shoes/toigo_stiletto_booties/bootiesUV.webp"
+      ],
+      "resolvedDiffuse": "shoes/toigo_stiletto_booties/bootiesUV.webp",
+      "resolvedNormal": "shoes/toigo_stiletto_booties/bootiesNORM.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hat:aethelraed_unraed_cloche_hat",
+      "slot": "hat",
+      "name": "Cloche Hat",
+      "mhclo": "hat/aethelraed_unraed_cloche_hat/aethelraed_unraed_cloche_hat.mhclo",
+      "obj": "hat/aethelraed_unraed_cloche_hat/cloche_hat.obj",
+      "mhmat": "hat/aethelraed_unraed_cloche_hat/green.mhmat",
+      "textures": [
+        "hat/aethelraed_unraed_cloche_hat/cloche_hat_green.webp"
+      ],
+      "resolvedDiffuse": "hat/aethelraed_unraed_cloche_hat/cloche_hat_green.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hat:grinsegold_uncle_joshis_hat",
+      "slot": "hat",
+      "name": "Vintage Hat",
+      "mhclo": "hat/grinsegold_uncle_joshis_hat/grinsegold_uncle_joshis_hat.mhclo",
+      "obj": "hat/grinsegold_uncle_joshis_hat/uncle_joshi's_hat.obj",
+      "mhmat": "hat/grinsegold_uncle_joshis_hat/uncle_joshi's_hat.mhmat",
+      "textures": [
+        "hat/grinsegold_uncle_joshis_hat/Uncle_Joshi's_hat_diff.webp"
+      ],
+      "resolvedDiffuse": "hat/grinsegold_uncle_joshis_hat/Uncle_Joshi's_hat_diff.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hat:joepal_xmas_cap",
+      "slot": "hat",
+      "name": "Santa Cap",
+      "mhclo": "hat/joepal_xmas_cap/joepal_xmas_cap.mhclo",
+      "obj": "hat/joepal_xmas_cap/xmascap.obj",
+      "mhmat": "hat/joepal_xmas_cap/xmascap.mhmat",
+      "textures": [
+        "hat/joepal_xmas_cap/xmascap.webp"
+      ],
+      "resolvedDiffuse": "hat/joepal_xmas_cap/xmascap.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "hat:jujube_newsboy_cap",
+      "slot": "hat",
+      "name": "Newsboy Cap",
+      "mhclo": "hat/jujube_newsboy_cap/jujube_newsboy_cap.mhclo",
+      "obj": "hat/jujube_newsboy_cap/newsboy_cap.obj",
+      "mhmat": "hat/jujube_newsboy_cap/newsboy_cap.mhmat",
+      "textures": [
+        "hat/jujube_newsboy_cap/newsboy_cap.webp",
+        "hat/jujube_newsboy_cap/newsboy_cap_normals.webp"
+      ],
+      "resolvedDiffuse": "hat/jujube_newsboy_cap/newsboy_cap.webp",
+      "resolvedNormal": "hat/jujube_newsboy_cap/newsboy_cap_normals.webp",
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:culturalibre_doc_ock_glasses",
+      "slot": "glasses",
+      "name": "Doc Ock Glasses",
+      "mhclo": "glasses/culturalibre_doc_ock_glasses/culturalibre_doc_ock_glasses.mhclo",
+      "obj": "glasses/culturalibre_doc_ock_glasses/doc_ock_glasses.obj",
+      "mhmat": "glasses/culturalibre_doc_ock_glasses/doc_ock_glasses.mhmat",
+      "textures": [
+        "glasses/culturalibre_doc_ock_glasses/glasses.webp"
+      ],
+      "resolvedDiffuse": "glasses/culturalibre_doc_ock_glasses/glasses.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:ews_3d_glasses",
+      "slot": "glasses",
+      "name": "3D Glasses",
+      "mhclo": "glasses/ews_3d_glasses/ews_3d_glasses.mhclo",
+      "obj": "glasses/ews_3d_glasses/3dglasses.obj",
+      "mhmat": "glasses/ews_3d_glasses/3dglasses.mhmat",
+      "textures": [
+        "glasses/ews_3d_glasses/3dglasses.webp"
+      ],
+      "resolvedDiffuse": "glasses/ews_3d_glasses/3dglasses.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:frankyaye_glasses_library_male",
+      "slot": "glasses",
+      "name": "Glasses Library Male",
+      "mhclo": "glasses/frankyaye_glasses_library_male/frankyaye_glasses_library_male.mhclo",
+      "obj": "glasses/frankyaye_glasses_library_male/glasses_library_male.obj",
+      "mhmat": "glasses/frankyaye_glasses_library_male/glasses_library_male.mhmat",
+      "textures": [
+        "glasses/frankyaye_glasses_library_male/Glasses2.webp"
+      ],
+      "resolvedDiffuse": "glasses/frankyaye_glasses_library_male/Glasses2.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:kwnet_at_optical_glasses",
+      "slot": "glasses",
+      "name": "Optical Glasses",
+      "mhclo": "glasses/kwnet_at_optical_glasses/kwnet_at_optical_glasses.mhclo",
+      "obj": "glasses/kwnet_at_optical_glasses/m_opticals01.obj",
+      "mhmat": "glasses/kwnet_at_optical_glasses/m_opticals01.mhmat",
+      "textures": [
+        "glasses/kwnet_at_optical_glasses/m_opticals01.webp"
+      ],
+      "resolvedDiffuse": "glasses/kwnet_at_optical_glasses/m_opticals01.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:spamrakuen_sagerfrogs_glasses_01",
+      "slot": "glasses",
+      "name": "Classic Glasses 1",
+      "mhclo": "glasses/spamrakuen_sagerfrogs_glasses_01/spamrakuen_sagerfrogs_glasses_01.mhclo",
+      "obj": "glasses/spamrakuen_sagerfrogs_glasses_01/Sagerfrog's_Glasses_01.obj",
+      "mhmat": "glasses/spamrakuen_sagerfrogs_glasses_01/Sagerfrog's_Glasses_01.mhmat",
+      "textures": [
+        "glasses/spamrakuen_sagerfrogs_glasses_01/Sagerfrog's_Glasses_01.webp"
+      ],
+      "resolvedDiffuse": "glasses/spamrakuen_sagerfrogs_glasses_01/Sagerfrog's_Glasses_01.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:spamrakuen_sagerfrogs_glasses_02",
+      "slot": "glasses",
+      "name": "Classic Glasses 2",
+      "mhclo": "glasses/spamrakuen_sagerfrogs_glasses_02/spamrakuen_sagerfrogs_glasses_02.mhclo",
+      "obj": "glasses/spamrakuen_sagerfrogs_glasses_02/Sagerfrog's_Glasses_02.obj",
+      "mhmat": "glasses/spamrakuen_sagerfrogs_glasses_02/Sagerfrog's_Glasses_02.mhmat",
+      "textures": [
+        "glasses/spamrakuen_sagerfrogs_glasses_02/Sagerfrog's_Glasses_02.webp"
+      ],
+      "resolvedDiffuse": "glasses/spamrakuen_sagerfrogs_glasses_02/Sagerfrog's_Glasses_02.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:spamrakuen_sagerfrogs_glasses_03",
+      "slot": "glasses",
+      "name": "Classic Glasses 3",
+      "mhclo": "glasses/spamrakuen_sagerfrogs_glasses_03/spamrakuen_sagerfrogs_glasses_03.mhclo",
+      "obj": "glasses/spamrakuen_sagerfrogs_glasses_03/Sagerfrog's_Glasses_03.obj",
+      "mhmat": "glasses/spamrakuen_sagerfrogs_glasses_03/Sagerfrog's_Glasses_03.mhmat",
+      "textures": [
+        "glasses/spamrakuen_sagerfrogs_glasses_03/Sagerfrog's_Glasses_03.webp"
+      ],
+      "resolvedDiffuse": "glasses/spamrakuen_sagerfrogs_glasses_03/Sagerfrog's_Glasses_03.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:spamrakuen_sagerfrogs_glasses_04",
+      "slot": "glasses",
+      "name": "Classic Glasses 4",
+      "mhclo": "glasses/spamrakuen_sagerfrogs_glasses_04/spamrakuen_sagerfrogs_glasses_04.mhclo",
+      "obj": "glasses/spamrakuen_sagerfrogs_glasses_04/Sagerfrog's_Glasses_04.obj",
+      "mhmat": "glasses/spamrakuen_sagerfrogs_glasses_04/Sagerfrog's_Glasses_04.mhmat",
+      "textures": [
+        "glasses/spamrakuen_sagerfrogs_glasses_04/Sagerfrog's_Glasses_04.webp"
+      ],
+      "resolvedDiffuse": "glasses/spamrakuen_sagerfrogs_glasses_04/Sagerfrog's_Glasses_04.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:spamrakuen_tbm_glasses_frames_01",
+      "slot": "glasses",
+      "name": "Designer Glasses Frames 1",
+      "mhclo": "glasses/spamrakuen_tbm_glasses_frames_01/spamrakuen_tbm_glasses_frames_01.mhclo",
+      "obj": "glasses/spamrakuen_tbm_glasses_frames_01/TBM_Glasses_Frames_01.obj",
+      "mhmat": "glasses/spamrakuen_tbm_glasses_frames_01/TBM_Glasses_Frames_01.mhmat",
+      "textures": [
+        "glasses/spamrakuen_tbm_glasses_frames_01/TBM_Glasses_Frames_01.webp"
+      ],
+      "resolvedDiffuse": "glasses/spamrakuen_tbm_glasses_frames_01/TBM_Glasses_Frames_01.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "glasses:toigo_round_glasses_leopard",
+      "slot": "glasses",
+      "name": "Round Glasses Leopard",
+      "mhclo": "glasses/toigo_round_glasses_leopard/toigo_round_glasses_leopard.mhclo",
+      "obj": "glasses/toigo_round_glasses_leopard/roundglasses_leopard.obj",
+      "mhmat": "glasses/toigo_round_glasses_leopard/roundglasses_leopard.mhmat",
+      "textures": [
+        "glasses/toigo_round_glasses_leopard/Glasses-leopard.webp"
+      ],
+      "resolvedDiffuse": "glasses/toigo_round_glasses_leopard/Glasses-leopard.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:culturalibre_hero-heroine_gloves_1",
+      "slot": "gloves",
+      "name": "Hero Gloves 1",
+      "mhclo": "gloves/culturalibre_hero-heroine_gloves_1/culturalibre_hero-heroine_gloves_1.mhclo",
+      "obj": "gloves/culturalibre_hero-heroine_gloves_1/hero-heroine_gloves_1.obj",
+      "mhmat": "gloves/culturalibre_hero-heroine_gloves_1/hero-heroine_gloves_1.mhmat",
+      "textures": [
+        "gloves/culturalibre_hero-heroine_gloves_1/black.webp"
+      ],
+      "resolvedDiffuse": "gloves/culturalibre_hero-heroine_gloves_1/black.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:culturalibre_hero-heroine_gloves_2",
+      "slot": "gloves",
+      "name": "Hero Gloves 2",
+      "mhclo": "gloves/culturalibre_hero-heroine_gloves_2/culturalibre_hero-heroine_gloves_2.mhclo",
+      "obj": "gloves/culturalibre_hero-heroine_gloves_2/hero-heroine_gloves_2.obj",
+      "mhmat": "gloves/culturalibre_hero-heroine_gloves_2/hero-heroine_gloves_2.mhmat",
+      "textures": [
+        "gloves/culturalibre_hero-heroine_gloves_2/red.webp"
+      ],
+      "resolvedDiffuse": "gloves/culturalibre_hero-heroine_gloves_2/red.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:culturalibre_hero-heroine_gloves_3",
+      "slot": "gloves",
+      "name": "Hero Gloves 3",
+      "mhclo": "gloves/culturalibre_hero-heroine_gloves_3/culturalibre_hero-heroine_gloves_3.mhclo",
+      "obj": "gloves/culturalibre_hero-heroine_gloves_3/hero-heroine_gloves_3.obj",
+      "mhmat": "gloves/culturalibre_hero-heroine_gloves_3/hero-heroine_gloves_3.mhmat",
+      "textures": [
+        "gloves/culturalibre_hero-heroine_gloves_3/green.webp"
+      ],
+      "resolvedDiffuse": "gloves/culturalibre_hero-heroine_gloves_3/green.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:culturalibre_hero-heroine_gloves_4",
+      "slot": "gloves",
+      "name": "Hero Gloves 4",
+      "mhclo": "gloves/culturalibre_hero-heroine_gloves_4/culturalibre_hero-heroine_gloves_4.mhclo",
+      "obj": "gloves/culturalibre_hero-heroine_gloves_4/hero-heroine_gloves_4.obj",
+      "mhmat": "gloves/culturalibre_hero-heroine_gloves_4/hero-heroine_gloves_4.mhmat",
+      "textures": [
+        "gloves/culturalibre_hero-heroine_gloves_4/red.webp"
+      ],
+      "resolvedDiffuse": "gloves/culturalibre_hero-heroine_gloves_4/red.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:culturalibre_hero-heroine_gloves_5",
+      "slot": "gloves",
+      "name": "Hero Gloves 5",
+      "mhclo": "gloves/culturalibre_hero-heroine_gloves_5/culturalibre_hero-heroine_gloves_5.mhclo",
+      "obj": "gloves/culturalibre_hero-heroine_gloves_5/hero-heroine_gloves_5.obj",
+      "mhmat": "gloves/culturalibre_hero-heroine_gloves_5/hero-heroine_gloves_5.mhmat",
+      "textures": [
+        "gloves/culturalibre_hero-heroine_gloves_5/hero-heroine_gloves_5.webp"
+      ],
+      "resolvedDiffuse": "gloves/culturalibre_hero-heroine_gloves_5/hero-heroine_gloves_5.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:learning_mma_fighting_gloves",
+      "slot": "gloves",
+      "name": "MMA Fighting Gloves",
+      "mhclo": "gloves/learning_mma_fighting_gloves/learning_mma_fighting_gloves.mhclo",
+      "obj": "gloves/learning_mma_fighting_gloves/mma_gloves.obj",
+      "mhmat": "gloves/learning_mma_fighting_gloves/mma_gloves.mhmat",
+      "textures": [
+        "gloves/learning_mma_fighting_gloves/tex2.webp"
+      ],
+      "resolvedDiffuse": "gloves/learning_mma_fighting_gloves/tex2.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:toigo_gloves_long",
+      "slot": "gloves",
+      "name": "Gloves Long",
+      "mhclo": "gloves/toigo_gloves_long/toigo_gloves_long.mhclo",
+      "obj": "gloves/toigo_gloves_long/gloves_long.obj",
+      "mhmat": "gloves/toigo_gloves_long/gloves_long.mhmat",
+      "textures": [
+        "gloves/toigo_gloves_long/Gloves01UV.webp"
+      ],
+      "resolvedDiffuse": "gloves/toigo_gloves_long/Gloves01UV.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:toigo_gloves_medium",
+      "slot": "gloves",
+      "name": "Gloves Medium",
+      "mhclo": "gloves/toigo_gloves_medium/toigo_gloves_medium.mhclo",
+      "obj": "gloves/toigo_gloves_medium/gloves_medium.obj",
+      "mhmat": "gloves/toigo_gloves_medium/gloves_medium.mhmat",
+      "textures": [
+        "gloves/toigo_gloves_medium/Gloves02UV.webp"
+      ],
+      "resolvedDiffuse": "gloves/toigo_gloves_medium/Gloves02UV.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    },
+    {
+      "id": "gloves:toigo_gloves_short",
+      "slot": "gloves",
+      "name": "Gloves Short",
+      "mhclo": "gloves/toigo_gloves_short/toigo_gloves_short.mhclo",
+      "obj": "gloves/toigo_gloves_short/gloves_hand.obj",
+      "mhmat": "gloves/toigo_gloves_short/gloves_hand.mhmat",
+      "textures": [
+        "gloves/toigo_gloves_short/Gloves03UV.webp"
+      ],
+      "resolvedDiffuse": "gloves/toigo_gloves_short/Gloves03UV.webp",
+      "resolvedNormal": null,
+      "resolvedAo": null,
+      "defaultColor": "#ffffff"
+    }
+  ]
+}

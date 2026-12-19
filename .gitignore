@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Raw upstream MakeHuman download caches (reproducible via scripts/download_*.py)
+data/makehuman-hm08/*
+!data/makehuman-hm08/LICENSE.ASSETS.md
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*

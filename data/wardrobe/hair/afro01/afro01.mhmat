@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for afro01
+name afro01
+description afro01 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.5 0.5 0.5
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent True
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture afro_diffuse.png
+aomapIntensity 1.4
+
+
+shader pbr
+
+

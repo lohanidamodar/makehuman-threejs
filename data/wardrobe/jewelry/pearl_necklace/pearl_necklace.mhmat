@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for pearlnecklaceMaterial
+name pearlnecklaceMaterial
+description pearlnecklaceMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.64 0.64 0.64
+specularColor 0.5 0.5 0.5
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.2
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture Pearl.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

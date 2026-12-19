@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for pearlearringMaterial
+name pearlearringMaterial
+description pearlearringMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.64 0.64 0.64
+specularColor 0.5 0.5 0.5
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.22
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture Earring.png
+aomapIntensity 1.62
+
+
+shader pbr
+
+

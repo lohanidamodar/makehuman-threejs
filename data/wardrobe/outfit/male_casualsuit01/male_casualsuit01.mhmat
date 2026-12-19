@@ -1,0 +1,25 @@
+# MakeHuman2 Material definition for Male_casualsuit01
+name Male_casualsuit01
+description Male_casualsuit01 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 1.0 1.0 1.0
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture male_casualsuit01_diffuse.png
+normalmapTexture male_casualsuit01_normal.png
+normalmapIntensity 1.0
+aomapTexture male_casualsuit01_ao.png
+aomapIntensity 2.0
+
+
+shader pbr
+
+

@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for mhair01black
+name mhair01black
+description mhair01black material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0471 0.0471 0.0471
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.82
+
+transparent True
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture short01_diffuse.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MakeHuman Three.js Studio — Open-Source HM08 Character Generator</title>
+    <meta
+      name="description"
+      content="Open-source Three.js MakeHuman HM08 character creator with bit-exact quad topology, 250 CC0 morph targets, 163-bone rig.default posing, and 180+ CC0 clothes & hairstyles. Powered by Appwrite."
+    />
+    <meta property="og:title" content="MakeHuman Three.js Studio" />
+    <meta
+      property="og:description"
+      content="Open-source browser 3D human generator with exact HM08 topology, real-time morphing, 163-bone rigging, and 180+ CC0 clothes & hairstyles."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284c7'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='white' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./demo/studio.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="canvas-host"></div>
+
+    <!-- Left MakeHuman Studio Dock -->
+    <aside id="studio" aria-label="MakeHuman Character Studio">
+      <div class="studio-header">
+        <div class="title-row">
+          <div class="brand-title">
+            <span class="brand-mark" aria-hidden="true">MH</span>
+            <h1>MakeHuman Three.js</h1>
+          </div>
+          <span id="statusPill" class="pill">Loading...</span>
+        </div>
+        <div class="preset-bar">
+          <select id="presetSelect" title="Character Presets" aria-label="Character Presets"></select>
+          <button id="btnRandomize" class="mini" title="Generate a random human">Random</button>
+          <button id="btnResetAll" class="mini" title="Reset character sliders">Reset</button>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabNav" aria-label="Studio Sections">
+        <button class="tab-btn active" data-tab="macro">Macro</button>
+        <button class="tab-btn" data-tab="face">Face</button>
+        <button class="tab-btn" data-tab="body">Body</button>
+        <button class="tab-btn" data-tab="clothes">Clothes</button>
+        <button class="tab-btn" data-tab="pose">Pose</button>
+        <button class="tab-btn" data-tab="inspect">Inspect</button>
+      </nav>
+
+      <div class="tab-body">
+        <!-- TAB 1: MACRO -->
+        <section class="tab-pane active" id="pane-macro">
+          <div class="group-card">
+            <div class="group-head">
+              <span>Main Macro Controls</span>
+              <span>HM08 CC0</span>
+            </div>
+            <div class="group-content">
+              <label class="toggle divider-bottom">
+                <span>Apply MakeHuman Macro Targets</span>
+                <input id="toggleMacroEnabled" type="checkbox" checked />
+              </label>
+
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Gender</span>
+                  <span class="slider-val" id="val-gender">50% Neutral</span>
+                </div>
+                <input id="macro-gender" type="range" min="0" max="1" step="0.01" value="0.5" data-default="0.5" />
+                <div class="slider-ends"><span>Female</span><span>Male</span></div>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Age</span>
+                  <span class="slider-val" id="val-age">25 yrs</span>
+                </div>
+                <input id="macro-age" type="range" min="0" max="1" step="0.005" value="0.5" data-default="0.5" />
+                <div class="slider-ends"><span>Baby</span><span>Child</span><span>Young</span><span>Old</span></div>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Muscularity</span>
+                  <span class="slider-val" id="val-muscle">50%</span>
+                </div>
+                <input id="macro-muscle" type="range" min="0" max="1" step="0.01" value="0.5" data-default="0.5" />
+                <div class="slider-ends"><span>Min</span><span>Average</span><span>Max</span></div>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Weight</span>
+                  <span class="slider-val" id="val-weight">50%</span>
+                </div>
+                <input id="macro-weight" type="range" min="0" max="1" step="0.01" value="0.5" data-default="0.5" />
+                <div class="slider-ends"><span>Slender</span><span>Average</span><span>Heavy</span></div>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Height</span>
+                  <span class="slider-val" id="val-height">50%</span>
+                </div>
+                <input id="macro-height" type="range" min="0" max="1" step="0.005" value="0.5" data-default="0.5" />
+                <div class="slider-ends"><span>Short</span><span>Average</span><span>Tall</span></div>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Proportions</span>
+                  <span class="slider-val" id="val-proportions">50%</span>
+                </div>
+                <input id="macro-proportions" type="range" min="0" max="1" step="0.01" value="0.5" data-default="0.5" />
+                <div class="slider-ends"><span>Uncommon</span><span>Average</span><span>Ideal</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-card">
+            <div class="group-head">
+              <span>Ethnicity Blend (Linked 100%)</span>
+              <span>Race × Age</span>
+            </div>
+            <div class="group-content">
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">African</span>
+                  <span class="slider-val" id="val-african">33%</span>
+                </div>
+                <input id="macro-african" type="range" min="0" max="1" step="0.01" value="0.333" data-default="0.3333" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Asian</span>
+                  <span class="slider-val" id="val-asian">33%</span>
+                </div>
+                <input id="macro-asian" type="range" min="0" max="1" step="0.01" value="0.333" data-default="0.3333" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-meta">
+                  <span class="slider-label">Caucasian</span>
+                  <span class="slider-val" id="val-caucasian">33%</span>
+                </div>
+                <input id="macro-caucasian" type="range" min="0" max="1" step="0.01" value="0.333" data-default="0.3333" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: FACE -->
+        <section class="tab-pane" id="pane-face"></section>
+
+        <!-- TAB 3: BODY (Torso + Limbs) -->
+        <section class="tab-pane" id="pane-body"></section>
+
+        <!-- TAB 4: CLOTHES & HAIR (.mhclo CC0 Wardrobe) -->
+        <section class="tab-pane" id="pane-clothes">
+          <div class="group-card">
+            <div class="group-head">
+              <span>Wardrobe Controls</span>
+              <span id="wardrobeCountBadge">.MHCLO CC0</span>
+            </div>
+            <div class="group-content">
+              <input
+                id="wardrobeSearch"
+                class="wardrobe-search"
+                type="search"
+                placeholder="Search CC0 clothes &amp; hair (e.g. dress, bob, boots, suit)..."
+                autocomplete="off"
+                aria-label="Search wardrobe items"
+              />
+              <div id="equippedSummary" class="equipped-bar"></div>
+              <div class="btn-row-2">
+                <button id="btnEquipDefault" class="mini primary">Casual Outfit + Hair</button>
+                <button id="btnUnequipAll" class="mini">Remove All Clothes</button>
+              </div>
+              <label class="toggle">
+                <span>Hide Covered Skin (delete_verts)</span>
+                <input id="toggleDeleteVerts" type="checkbox" checked />
+              </label>
+              <div class="slider-item" style="margin-top:6px">
+                <div class="slider-meta"><span class="slider-label">Top / Bottom Waist Layering</span></div>
+                <select id="topBottomModeSelect" class="full-width">
+                  <option value="auto" selected>Auto (Tuck Tops, Coats Over)</option>
+                  <option value="tuck">Tuck Top Into Skirt / Pants</option>
+                  <option value="over">Top Untucked Over Bottom</option>
+                  <option value="native">Native (Unmodified)</option>
+                </select>
+              </div>
+              <div class="slider-item" style="margin-top:6px">
+                <div class="slider-meta"><span class="slider-label">Shoe Socks Layering</span></div>
+                <select id="sockModeSelect" class="full-width">
+                  <option value="auto" selected>Auto (Over Leggings, Under Pants)</option>
+                  <option value="over">Socks Over Leggings / Pants</option>
+                  <option value="hidden">No-Show (Hide Built-in Socks)</option>
+                  <option value="native">Native (Unmodified)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="wardrobeSlotsHost"></div>
+
+          <div class="group-card">
+            <div class="group-head"><span>Hair &amp; Beard Tint</span></div>
+            <div class="group-content">
+              <div class="swatches" id="hairSwatches"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: POSE (163-Bone rig.default) -->
+        <section class="tab-pane" id="pane-pose">
+          <div class="group-card">
+            <div class="group-head">
+              <span>rig.default (163 Bones)</span>
+              <span>SkinnedMesh</span>
+            </div>
+            <div class="group-content">
+              <div class="slider-item">
+                <div class="slider-meta"><span class="slider-label">Pose Preset</span></div>
+                <div class="select-row">
+                  <select id="posePresetSelect"></select>
+                  <button id="btnResetPose" class="mini">Rest</button>
+                </div>
+              </div>
+              <label class="toggle">
+                <span>Live Breathing &amp; Idle Motion</span>
+                <input id="toggleBreathing" type="checkbox" />
+              </label>
+              <label class="toggle">
+                <span><span class="dot" style="background:#34d399"></span>Show Live 163-Bone Skeleton</span>
+                <input id="toggleSkeletonHelper" type="checkbox" />
+              </label>
+            </div>
+          </div>
+
+          <div id="poseSlidersHost"></div>
+        </section>
+
+        <!-- TAB 6: INSPECT & TOPOLOGY -->
+        <section class="tab-pane" id="pane-inspect">
+          <div class="group-card">
+            <div class="group-head"><span>Mesh &amp; Shading</span></div>
+            <div class="group-content">
+              <div class="slider-item">
+                <div class="slider-meta"><span class="slider-label">HM08 Sub-Mesh Preset</span></div>
+                <select id="modeSelect" class="full-width">
+                  <option value="anatomy" selected>Body + Eyes / Teeth / Tongue / Lashes</option>
+                  <option value="body">Body Only (13,380v / 13,378q Watertight)</option>
+                  <option value="bodyAndClothesHelpers">Body + Clothes &amp; Hair Helpers</option>
+                  <option value="full">Full HM08 (19,158v / 18,486q + 125 Joints)</option>
+                </select>
+              </div>
+              <div class="slider-item">
+                <div class="slider-meta"><span class="slider-label">Surface Material</span></div>
+                <select id="shadingSelect" class="full-width">
+                  <option value="skin" selected>Studio Skin PBR</option>
+                  <option value="clay">Sculpting Clay</option>
+                  <option value="uv">UV Checkerboard (Exact HM08 UVs)</option>
+                  <option value="symmetry">Bilateral Symmetry (R / Mid / L)</option>
+                  <option value="normal">Topological Smooth Normals</option>
+                </select>
+              </div>
+              <div class="slider-item">
+                <div class="slider-meta"><span class="slider-label">Skin Tone Palette</span></div>
+                <div class="swatches" id="skinSwatches"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-card">
+            <div class="group-head"><span>Exact Quad Topology Overlays</span></div>
+            <div class="group-content">
+              <label class="toggle">
+                <span><span class="dot" style="background:#38bdf8"></span>Exact Quad Wireframe (no diagonals)</span>
+                <input id="toggleWireframe" type="checkbox" />
+              </label>
+              <label class="toggle">
+                <span><span class="dot" style="background:#00d8ff"></span>N-Poles (3) &amp; <span class="dot" style="background:#ff6b2b;margin-left:3px"></span>E-Poles (5)</span>
+                <input id="togglePoles" type="checkbox" />
+              </label>
+              <label class="toggle">
+                <span><span class="dot" style="background:#34d399"></span>125 Joint Cubes (Rest)</span>
+                <input id="toggleJoints" type="checkbox" />
+              </label>
+              <label class="toggle">
+                <span><span class="dot" style="background:#ff3b8d"></span>Anatomical Dimension Landmarks</span>
+                <input id="toggleLandmarks" type="checkbox" />
+              </label>
+              <label class="toggle">
+                <span>Auto Turntable Rotation</span>
+                <input id="toggleTurntable" type="checkbox" />
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="studio-footer">
+        <span title="Double-click any slider to reset · Press H to hide panel">CC0 1.0 · Open Source</span>
+        <a
+          class="appwrite-badge"
+          href="https://appwrite.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Hosted & Powered by Appwrite"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 2.5C6.75 2.5 2.5 6.75 2.5 12S6.75 21.5 12 21.5h9.5v-4.2H12a5.3 5.3 0 1 1 5.3-5.3c0 1.15-.37 2.22-1 3.09h4.6A9.45 9.45 0 0 0 21.5 12c0-5.25-4.25-9.5-9.5-9.5Z"
+              fill="#FD366E"
+            />
+          </svg>
+          <span>Powered by <strong>Appwrite</strong></span>
+        </a>
+      </footer>
+    </aside>
+
+    <!-- Floating Powered by Appwrite Pill (visible when Studio panel is hidden) -->
+    <a
+      id="floating-appwrite"
+      class="appwrite-badge"
+      href="https://appwrite.io"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Hosted & Powered by Appwrite"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 2.5C6.75 2.5 2.5 6.75 2.5 12S6.75 21.5 12 21.5h9.5v-4.2H12a5.3 5.3 0 1 1 5.3-5.3c0 1.15-.37 2.22-1 3.09h4.6A9.45 9.45 0 0 0 21.5 12c0-5.25-4.25-9.5-9.5-9.5Z"
+          fill="#FD366E"
+        />
+      </svg>
+      <span>Powered by <strong>Appwrite</strong></span>
+    </a>
+
+    <!-- Top-Right Camera, Panel Toggle & Export Bar -->
+    <div id="top-bar">
+      <button id="btnTogglePanel" class="mini" title="Toggle Studio Panel (Shortcut: H)">Hide UI</button>
+      <div class="divider"></div>
+      <button class="mini cam-btn" data-cam="full">Full Body</button>
+      <button class="mini cam-btn" data-cam="face">Face</button>
+      <button class="mini cam-btn" data-cam="torso">Torso</button>
+      <button class="mini cam-btn" data-cam="side">Side</button>
+      <button class="mini cam-btn" data-cam="back">Back</button>
+      <div class="divider"></div>
+      <button id="btnCopyJson" class="mini" title="Copy current character preset JSON">Copy JSON</button>
+      <button id="btnExportObj" class="mini primary" title="Download morphed mesh with exact HM08 quad topology">Export .OBJ</button>
+    </div>
+
+    <!-- Bottom-Right Live Telemetry -->
+    <div id="telemetry">
+      <div class="metric">
+        <span class="mk">Height</span>
+        <span class="mv" id="tel-height">166.6 cm</span>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <span class="mk">Head Ratio</span>
+        <span class="mv" id="tel-ratio">1 : 7.2</span>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <span class="mk">Rig</span>
+        <span class="mv" id="tel-rig">163 Bones</span>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <span class="mk">Topology</span>
+        <span class="mv" id="tel-topo">13,380v · 13,378q</span>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <span class="mk">Eval</span>
+        <span class="mv" id="tel-eval">0.0 ms</span>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./demo/viewer.js"></script>
+  </body>
+</html>

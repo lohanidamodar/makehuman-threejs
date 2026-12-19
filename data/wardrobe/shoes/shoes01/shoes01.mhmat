@@ -1,0 +1,24 @@
+# MakeHuman2 Material definition for shoes01
+name shoes01
+description shoes01 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.2784 0.2784 0.2784
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.9
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture shoes01_diffuse.png
+normalmapTexture shoes01_normal.png
+normalmapIntensity 1.0
+aomapIntensity 1.6
+
+
+shader pbr
+
+

@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for pantsMaterial
+name pantsMaterial
+description pantsMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.001 0.001 0.001
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.9
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture PantsViking.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

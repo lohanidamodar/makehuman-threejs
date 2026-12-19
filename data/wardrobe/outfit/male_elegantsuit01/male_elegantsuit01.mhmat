@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for male_elegantsuit01
+name male_elegantsuit01
+description male_elegantsuit01 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0353 0.0353 0.0353
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.9
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture male_elegantsuit01_diffuse.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

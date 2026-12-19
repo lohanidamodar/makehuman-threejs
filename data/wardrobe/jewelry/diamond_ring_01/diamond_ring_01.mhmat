@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for materialMaterial
+name materialMaterial
+description materialMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.64 0.3733 0.0348
+specularColor 0.5 0.5 0.5
+emissiveColor 0.0 0.0 0.0
+metallicFactor 1.0
+roughnessFactor 0.33
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture diamond_ring_01_diffuse.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

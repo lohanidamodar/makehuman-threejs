@@ -1,0 +1,21 @@
+# MakeHuman2 Material definition for Shirt_White material
+name Shirt_White material
+description Shirt_White material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.8 0.8 0.8
+specularColor 0.1558 0.1558 0.1558
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+aomapIntensity 1.6
+
+
+shader pbr
+
+

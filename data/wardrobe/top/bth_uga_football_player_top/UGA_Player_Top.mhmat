@@ -1,0 +1,21 @@
+# MakeHuman2 Material definition for UGA_Player_Top material
+name UGA_Player_Top material
+description UGA_Player_Top material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 0.0 0.0
+specularColor 0.0 0.0 0.0
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+aomapIntensity 1.0
+
+
+shader pbr
+
+

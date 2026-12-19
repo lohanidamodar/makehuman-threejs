@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for BlackDress material
+name BlackDress material
+description BlackDress material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.0 0.0 0.0
+specularColor 0.0 0.0 0.0
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent True
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture BlackDress.png
+aomapIntensity 1.5
+
+
+shader pbr
+
+

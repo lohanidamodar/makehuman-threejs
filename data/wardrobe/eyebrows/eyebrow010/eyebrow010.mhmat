@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for eyebrow010
+name eyebrow010
+description eyebrow010 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0 0.0 0.0
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 1.0
+
+transparent True
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture eyebrow010.png
+aomapIntensity 1.0
+
+
+shader phong
+
+

@@ -1,0 +1,25 @@
+# MakeHuman2 Material definition for male_worksuit01
+name male_worksuit01
+description male_worksuit01 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0275 0.0275 0.0275
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.9
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture male_worksuit01_diffuse.png
+normalmapTexture male_worksuit01_normal.png
+normalmapIntensity 1.0
+aomapTexture male_worksuit01_ao.png
+aomapIntensity 2.0
+
+
+shader pbr
+
+

@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for Shoes05
+name Shoes05
+description Shoes05 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.051 0.0471 0.0471
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.9
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture shoes05_diffuse.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

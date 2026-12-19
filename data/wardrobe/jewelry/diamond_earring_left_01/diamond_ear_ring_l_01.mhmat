@@ -1,0 +1,25 @@
+# MakeHuman2 Material definition for material.002Material
+name material.002Material
+description material.002Material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.5 0.5 0.5
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.89
+roughnessFactor 0.2
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+aomapIntensity 1.0
+transmission 0.5
+ior 1.5
+glassRoughness 0.0
+glassColor  1.0 1.0 1.0
+
+
+shader pbr
+
+

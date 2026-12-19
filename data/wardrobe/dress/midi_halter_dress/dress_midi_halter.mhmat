@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for dress01Material
+name dress01Material
+description dress01Material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.52 0.0125 0.0182
+specularColor 0.0489 0.0272 0.0293
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.75
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture DressClothUV.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

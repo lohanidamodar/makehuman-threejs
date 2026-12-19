@@ -1,0 +1,21 @@
+# MakeHuman2 Material definition for Socks2 material
+name Socks2 material
+description Socks2 material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.042 0.042 0.042
+specularColor 0.0276 0.0276 0.0276
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+aomapIntensity 1.6
+
+
+shader pbr
+
+

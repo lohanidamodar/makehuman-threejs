@@ -1,0 +1,25 @@
+# MakeHuman Material definition
+
+name uncle_joshi's_hatMaterial
+
+// Color shading attributes
+diffuseColor  0.8 0.8 0.8
+specularColor  0.01055 0.01055 0.01055
+shininess 0.07451
+opacity 0
+
+// Textures and properties
+diffuseTexture Uncle_Joshi's_hat_diff.png
+specularTexture Uncle_Joshi's_hat_diff.png
+bumpTexture Uncle_Joshi's_hat_diff.png
+
+// Shader programme
+shader data/shaders/glsl/phong
+
+// Configure built-in shader defines
+shaderConfig diffuse true
+shaderConfig bump true
+shaderConfig normal  false
+shaderConfig displacement  false
+shaderConfig spec  true
+shaderConfig vertexColors false

@@ -1,0 +1,21 @@
+# MakeHuman2 Material definition for MercerTop material
+name MercerTop material
+description MercerTop material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.0049 0.0049 0.0049
+specularColor 0.0827 0.0827 0.0827
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+aomapIntensity 1.6
+
+
+shader pbr
+
+

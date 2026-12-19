@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for bob01
+name bob01
+description bob01 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0471 0.0471 0.0471
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent True
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture bob01_diffuse.png
+aomapIntensity 1.4
+
+
+shader pbr
+
+

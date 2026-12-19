@@ -1,0 +1,21 @@
+# MakeHuman2 Material definition for UGA_Player_Pants3 material
+name UGA_Player_Pants3 material
+description UGA_Player_Pants3 material material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.3324 0.3424 0.3424
+specularColor 0.0 0.0 0.0
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.8
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+aomapIntensity 1.6
+
+
+shader pbr
+
+

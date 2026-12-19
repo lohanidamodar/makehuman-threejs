@@ -1,0 +1,56 @@
+{
+  "name": "makehuman-threejs",
+  "version": "1.0.0",
+  "description": "Open-source Three.js MakeHuman HM08 character generator with exact quad topology, 250 CC0 morph targets, 163-bone rig.default posing, and 180+ CC0 clothes & hairstyles.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./topology": "./src/hm08-topology.js",
+    "./blueprint": "./src/hm08-blueprint.js",
+    "./morph": "./src/hm08-morph-engine.js",
+    "./rig": "./src/hm08-rig.js",
+    "./mhclo": "./src/hm08-mhclo.js"
+  },
+  "files": [
+    "src/",
+    "data/target-packs/",
+    "data/wardrobe/",
+    "docs/",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "makehuman",
+    "hm08",
+    "threejs",
+    "3d",
+    "character-creator",
+    "morph-targets",
+    "mhclo",
+    "rigging",
+    "cc0",
+    "webgl",
+    "appwrite"
+  ],
+  "scripts": {
+    "build": "node scripts/build_site.mjs",
+    "serve": "python -m http.server 8080 --bind 127.0.0.1",
+    "verify": "node scripts/verify_exact_parity.mjs && node scripts/verify_morph_engine.mjs && node scripts/verify_rig_and_wardrobe.mjs",
+    "verify:parity": "node scripts/verify_exact_parity.mjs",
+    "verify:morph": "node scripts/verify_morph_engine.mjs",
+    "verify:wardrobe": "node scripts/verify_rig_and_wardrobe.mjs",
+    "download:base": "python scripts/download_assets.py",
+    "download:targets": "python scripts/download_targets.py",
+    "download:rig": "python scripts/download_rig_and_wardrobe.py",
+    "download:wardrobe": "python scripts/expand_cc0_wardrobe.py",
+    "compile:blueprint": "python scripts/compile_blueprint.py",
+    "compile:targets": "python scripts/compile_targets.py",
+    "compile:rig": "python scripts/compile_rig_weights.py",
+    "optimize:wardrobe": "python scripts/optimize_wardrobe_assets.py"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.175.0"
+  }
+}

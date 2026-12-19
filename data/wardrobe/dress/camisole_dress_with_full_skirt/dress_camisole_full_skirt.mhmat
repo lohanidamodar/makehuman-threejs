@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for camisoledressMaterial
+name camisoledressMaterial
+description camisoledressMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.64 0.64 0.64
+specularColor 0.0089 0.0089 0.0089
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.7
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture CamisoleDressUV.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

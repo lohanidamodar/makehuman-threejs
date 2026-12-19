@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for dresskeyhole.zebraMaterial
+name dresskeyhole.zebraMaterial
+description dresskeyhole.zebraMaterial material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.8 0.8 0.8
+specularColor 0.0 0.0 0.0
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.75
+
+transparent False
+alphaToCoverage False
+backfaceCull False
+
+diffuseTexture ZebraD.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+

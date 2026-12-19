@@ -1,0 +1,22 @@
+# MakeHuman2 Material definition for shoes03
+name shoes03
+description shoes03 material
+
+ambientColor 1.0 1.0 1.0
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0353 0.0314 0.0314
+emissiveColor 0.0 0.0 0.0
+metallicFactor 0.0
+roughnessFactor 0.39
+
+transparent False
+alphaToCoverage True
+backfaceCull False
+
+diffuseTexture shoes03_diffuse.png
+aomapIntensity 1.6
+
+
+shader pbr
+
+
